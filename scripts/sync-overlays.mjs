@@ -60,7 +60,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -74,6 +74,26 @@ const DECKS = ['csa', 'csp', 'precalc', 'calcbc', 'stats'];
 const ORDER_OVERRIDES = JSON.parse(
   readFileSync(path.join(root, 'scripts/overlay-order-overrides.json'), 'utf8'),
 );
+/**
+ * 显式核对表：专给"四个选项里既没有数字也没有标识符"的卡。
+ *
+ * 指纹在那种卡上没有任何信息可用——机器既不能证明英文顺序与中文一致，也不能报警，
+ * 所以那一桶（历史上有 225 张）永远只能靠人读一遍，读完的结果也无处存放。
+ * 这个文件就是存放处，每条记录三样东西：
+ *   map[k]   = 英文第 k 位选项，翻译的是中文的第几位（0-3 的排列，恒等是 [0,1,2,3]）
+ *   src      = 核对当时中文卡（front+back）的哈希；中文一改，记录立刻作废
+ *   answerOK = 核对时英文 Answer 字母是否指向中文正确项的正确翻译
+ * 于是这批卡从"永远不可判"变成"可机械校验"：
+ *   src 对得上 → 按 map 把英文顺序摆成与中文一致，并把 Answer/Correct option 钉到中文那份上；
+ *   src 对不上 → 门禁红，逼你重新读一遍（记录绝不自动更新，否则就等于自己给自己盖章）。
+ * answerOK 为 false 的卡留在表里当红灯，说明"这张中英答案不一致，等着修"。
+ */
+const ATTESTATION_FILE = path.join(root, 'scripts/overlay-attestations.json');
+const ATTESTATIONS = existsSync(ATTESTATION_FILE)
+  ? JSON.parse(readFileSync(ATTESTATION_FILE, 'utf8'))
+  : { _note: '（不存在）' };
+const ATTESTATION_IDS = Object.keys(ATTESTATIONS).filter((k) => !k.startsWith('_'));
+
 const OVERLAY_FILES = [
   'src/data/flashcard-i18n.ts',
   'src/data/flashcard-i18n-drill.ts',
@@ -236,8 +256,16 @@ const report = {
   /** 哪一侧没有指纹信号（两项之和 = bySideNoSignal.length）。 */
   noSignalWhy: { bothSides: 0, oneSide: 0 },
   letterMismatch: [],
+  /** 靠显式核对表定序的卡（指纹无信号那一桶里被解决掉的部分）。 */
+  attested: 0,
+  attestedIds: [],
+  /** 核对记录作废（中文卡改过）——这是失败，必须重新核对。 */
+  staleAttestations: [],
+  /** 核对时就发现中英答案不一致的卡——这是失败，等修。 */
+  attestedAnswerBad: [],
 };
 
+let attestationChecked = false;
 for (const rel of OVERLAY_FILES) {
   const abs = path.join(root, rel);
   let text = readFileSync(abs, 'utf8');
@@ -258,6 +286,24 @@ for (const rel of OVERLAY_FILES) {
   for (const [id, c] of readCards(readFileSync(path.join(root, 'src/data/amc10-flashcards.ts'), 'utf8'))) {
     now.set(id, c);
     before.set(id, c);
+  }
+
+  // 核对表体检只做一次（now 里已经装了全部卡组）。
+  if (!attestationChecked) {
+    attestationChecked = true;
+    for (const id of ATTESTATION_IDS) {
+      const zh = now.get(id);
+      const att = ATTESTATIONS[id];
+      if (!zh) {
+        report.staleAttestations.push(`${id}（卡片已不存在）`);
+        continue;
+      }
+      if (att.src !== srcOf(zh.front, zh.back)) {
+        report.staleAttestations.push(`${id}（中文卡改过，需重新核对）`);
+      } else if (att.answerOK === false) {
+        report.attestedAnswerBad.push(id);
+      }
+    }
   }
 
   let touched = 0;
@@ -362,9 +408,32 @@ for (const rel of OVERLAY_FILES) {
     } else if (zhNow.length === 4 && enOpts.length === 4) {
       // 至少一侧的四个选项里既没有数字也没有标识符，指纹没有信息可用，机器判不了。
       // 改前这类是**静默丢掉**的：读的人以为"没报就是没问题"，其实是从没量过。
-      report.bySideNoSignal.push(id);
-      if (!zhSig.some(Boolean) && !enSig.some(Boolean)) report.noSignalWhy.bothSides += 1;
-      else report.noSignalWhy.oneSide += 1;
+      const att = ATTESTATIONS[id];
+      const recorded =
+        att && att.src === want && Array.isArray(att.map) && att.map.length === 4 && att.map.every((i) => i >= 0 && i < 4);
+      if (recorded && att.answerOK !== false) {
+        // 逆置换：新位置 k 应当放"当前英文列表里对应中文第 k 位"的那一行。
+        const perm = att.map.map((_, k) => att.map.indexOf(k));
+        const permuted = perm.map((i, k) => `${'ABCD'[k]}. ${enOpts[i].slice(3)}`);
+        const head = en.front.split('\n').filter((l) => !/^[A-D]\. /.test(l));
+        const zhAns = answerLetter(zh.back, 'zh');
+        const zhIdx = 'ABCD'.indexOf(zhAns);
+        front = [...head, ...permuted].join('\n');
+        back = en.back
+          .replace(/^Answer:\s*[A-D]/m, `Answer: ${zhAns}`)
+          .replace(/\n\nCorrect option:\s*[\s\S]+$/, `\n\nCorrect option: ${permuted[zhIdx].slice(3)}`);
+        if (front !== en.front || back !== en.back) {
+          report.reordered += 1;
+          report.reorderedIds.push(id);
+        }
+        report.attested += 1;
+        report.attestedIds.push(id);
+      } else if (!recorded) {
+        report.bySideNoSignal.push(id);
+        if (!zhSig.some(Boolean) && !enSig.some(Boolean)) report.noSignalWhy.bothSides += 1;
+        else report.noSignalWhy.oneSide += 1;
+      }
+      // recorded 但 answerOK === false：已在 attestedAnswerBad 里当红灯，不再计入"无信号"。
     }
     if (answerLetter(back, 'en') !== answerLetter(zh.back, 'zh') && enOpts.length === 4) {
       // 顺序没变但答案字母对不上：只可能是中文答案变了，英文答案跟着走。
@@ -441,7 +510,7 @@ if (report.orphaned.length) {
  * 指纹的能力报告：分类列清单，别混成一句"跳过（N 条）"。
  * id 列表由上面的 printIds 折行输出——需要一个不漏地人读时，这份清单就是入口。
  */
-const decidable = report.aligned + report.orderAgrees.length;
+const decidable = report.aligned + report.orderAgrees.length + report.attested;
 const optionCards = decidable + report.needsHuman.length + report.bySideNoSignal.length;
 console.log(`\n── 指纹的能力报告（${optionCards} 张带选项的卡；概念卡没有选项行、不在这个口径里）──`);
 console.log(`  可判定，不需要人看：${decidable} 张`);
@@ -458,6 +527,19 @@ console.log(
 );
 printIds(report.bySideNoSignal);
 console.log(
+  `\n  已显式核对（同样是无信号卡，但 scripts/overlay-attestations.json 里存了人读出来的对应关系，` +
+    `src 一致即按它定序）：${report.attested} 张`,
+);
+if (report.attestedIds.length) printIds(report.attestedIds);
+if (report.staleAttestations.length) {
+  console.log(`\n  核对记录已作废（中文卡改过，必须重新读一遍再更新 src）：${report.staleAttestations.length} 条`);
+  for (const s2 of report.staleAttestations) console.log('      ' + s2);
+}
+if (report.attestedAnswerBad.length) {
+  console.log(`\n  核对中发现中英答案不一致（等修）：${report.attestedAnswerBad.length} 张`);
+  printIds(report.attestedAnswerBad);
+}
+console.log(
   `\n  （上面三张清单是记录，永不进退出码：红只看「src 重算」与「选项重排」两项。` +
     `把它们做成红灯，${report.needsHuman.length + report.bySideNoSignal.length} 张卡会让门禁每天红一次，然后没人再看它。）`,
 );
@@ -471,9 +553,17 @@ if (!write) {
     );
     console.error('   → 跑 node scripts/sync-overlays.mjs --write，再重跑 npm run precheck。');
     process.exitCode = 1;
+  } else if (report.staleAttestations.length || report.attestedAnswerBad.length) {
+    console.error(
+      `\n❌ 显式核对表有问题: ${report.staleAttestations.length} 条已作废、` +
+        `${report.attestedAnswerBad.length} 张核对时就发现中英答案不一致——见上面点名的 id。`,
+    );
+    console.error('   → 中文卡改过就重新核对并更新 scripts/overlay-attestations.json；答案不一致先修卡。');
+    process.exitCode = 1;
   } else {
     console.log(
-      `✅ 英文覆盖层对齐检查通过：${optionCards} 张带选项的卡里 ${decidable} 张可判定顺序，` +
+      `✅ 英文覆盖层对齐检查通过：${optionCards} 张带选项的卡里 ${decidable} 张可判定顺序` +
+        `（其中 ${report.attested} 张靠显式核对表），` +
         `${report.needsHuman.length} 张需人读、${report.bySideNoSignal.length} 张某侧无信号（记录，不算失败）；` +
         'src 与选项顺序都没有待办。',
     );

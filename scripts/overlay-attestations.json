@@ -1,3 +1,2623 @@
 {
-  "_note": "显式核对表：给「四个选项里既没有数字也没有标识符」的卡用。指纹在那种卡上没有信息，机器永远判不了，所以这里存人读出来的对应关系。map[k] = 英文第 k 位选项翻译的是中文的第几位（0-3 的排列）；src = 核对当时中文卡（front+back）的哈希，中文一改这条记录立刻作废、门禁变红逼你重读；answerOK = 核对时英文 Answer 字母是否指向中文正确项的正确翻译，为 false 表示这张卡中英答案不一致、等修。记录绝不自动更新。"
+  "_note": "显式核对表：给「四个选项里既没有数字也没有标识符」的卡用。指纹在那种卡上没有信息，机器永远判不了，所以这里存人读出来的对应关系。map[k] = 英文第 k 位选项翻译的是中文的第几位（0-3 的排列）；src = 核对当时中文卡（front+back）的哈希，中文一改这条记录立刻作废、门禁变红逼你重读；answerOK = 核对时英文 Answer 字母是否指向中文正确项的正确翻译，为 false 表示这张卡中英答案不一致、等修。记录绝不自动更新。",
+  "csa-004": {
+    "src": "6ed24f15633e",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-012": {
+    "src": "a9914e6f8e15",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-014": {
+    "src": "970bc31e7145",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-015": {
+    "src": "ce4ed74b62a5",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-029": {
+    "src": "ff8d1addd831",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-031": {
+    "src": "b7560b2fedb4",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-033": {
+    "src": "dbef96e3eb43",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-035": {
+    "src": "c2cc505ed6a9",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-037": {
+    "src": "625d22952a9d",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-039": {
+    "src": "a40917f2fc3d",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-040": {
+    "src": "d2da8b12f9cd",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-045": {
+    "src": "57e46a218af2",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-054": {
+    "src": "70ba8136bac0",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-055": {
+    "src": "906c6dd04f75",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-056": {
+    "src": "5fc4636134e2",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-057": {
+    "src": "e391fc442c2b",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-058": {
+    "src": "18c93a3b623f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-060": {
+    "src": "adec8953ddee",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-069": {
+    "src": "8b8f029f4f3f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-070": {
+    "src": "ab35870cc59d",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-086": {
+    "src": "a024774364b4",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-090": {
+    "src": "c4f1762b4df3",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-097": {
+    "src": "64af6240bf66",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-098": {
+    "src": "728dcf6f5b81",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-099": {
+    "src": "45b6d0f36f79",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-100": {
+    "src": "f8e6f7ad3fae",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-102": {
+    "src": "7d373166f9a9",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-103": {
+    "src": "c898b257c1a1",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-104": {
+    "src": "f5834911551d",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-105": {
+    "src": "7f5c4e024993",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-107": {
+    "src": "aa74acfd7d4b",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-109": {
+    "src": "48b3cf5a9edf",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-110": {
+    "src": "3433407a6918",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-111": {
+    "src": "17d004a1a735",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-112": {
+    "src": "79a1b7afc09a",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-114": {
+    "src": "98cd550e2c80",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-117": {
+    "src": "cdcccf9dee45",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-118": {
+    "src": "9f51171e0f89",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-119": {
+    "src": "5dea86de8f7f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-125": {
+    "src": "e1cfb79dbb0e",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-001": {
+    "src": "3781b70119a0",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-002": {
+    "src": "82607875f35c",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-003": {
+    "src": "8657828315c9",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-005": {
+    "src": "ade8aee31ad4",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-006": {
+    "src": "0ff7839f63c7",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-007": {
+    "src": "8fd11346fa3a",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-008": {
+    "src": "c5bb5178f763",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-012": {
+    "src": "9b5a55010006",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-013": {
+    "src": "31a8a7808376",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-014": {
+    "src": "eeb9ff4302aa",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-016": {
+    "src": "672fdd237e9e",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-017": {
+    "src": "ef352b3e206e",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-018": {
+    "src": "61b1215cab06",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-019": {
+    "src": "9f3ab20af65f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-020": {
+    "src": "e8f7966d71b9",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-021": {
+    "src": "200888e07dcc",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-022": {
+    "src": "62bea9729a68",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-032": {
+    "src": "8a04db759b73",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-041": {
+    "src": "a7ee8789d16c",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-042": {
+    "src": "15361d46e5dd",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-044": {
+    "src": "88989308ea3b",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-045": {
+    "src": "029bd4d53762",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-047": {
+    "src": "ac821560bea3",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-048": {
+    "src": "6ad064379bbc",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-049": {
+    "src": "28dbd30d871d",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-050": {
+    "src": "1b3432c0c43a",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-052": {
+    "src": "82ebca863844",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-053": {
+    "src": "1f5634156766",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-057": {
+    "src": "b06a5fbd5fda",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-058": {
+    "src": "30fe9c67703a",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-059": {
+    "src": "2f20ad7ed756",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-060": {
+    "src": "5422151033dc",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-061": {
+    "src": "a0d4b22e3bb8",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-062": {
+    "src": "984722260435",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-063": {
+    "src": "4b7963fa65a2",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-065": {
+    "src": "1aa3208f9f37",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-066": {
+    "src": "18e755a436ec",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-067": {
+    "src": "6d5e1d0ffc6c",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-068": {
+    "src": "f09b23563b96",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-069": {
+    "src": "d2aeecc25310",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-070": {
+    "src": "f77079d963a9",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-071": {
+    "src": "b0742f1213a1",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-072": {
+    "src": "d5224a0e00f8",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-073": {
+    "src": "bbe9e3054972",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-075": {
+    "src": "74bbf0c024c6",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-076": {
+    "src": "8aabb5faf82c",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-078": {
+    "src": "168a063530fb",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-079": {
+    "src": "e444fe0615ea",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-081": {
+    "src": "7eff2f76b2d1",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-082": {
+    "src": "9302141b7f01",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-083": {
+    "src": "91d7d53a9766",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-085": {
+    "src": "e2e3ced844db",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-086": {
+    "src": "9fb8e97bcce0",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-087": {
+    "src": "0fbe6eb5ce9c",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-090": {
+    "src": "293d199bac13",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-091": {
+    "src": "ebc5da8bf55a",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-093": {
+    "src": "19355b1a5a93",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-095": {
+    "src": "ea5480e35d67",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-096": {
+    "src": "70d0c313f601",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-097": {
+    "src": "49295decc26f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-098": {
+    "src": "3d94dd90a829",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-099": {
+    "src": "877a779bace7",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-100": {
+    "src": "c04975de6a7f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-105": {
+    "src": "ee1a5ed2bc85",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-107": {
+    "src": "d033e37b9bce",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-110": {
+    "src": "34077bf60010",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-112": {
+    "src": "bc2daac02bbc",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-114": {
+    "src": "c3d48278711c",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-115": {
+    "src": "580faf7ea7a3",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-116": {
+    "src": "92fa30e3b6de",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-117": {
+    "src": "7a46fc4fef7b",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-119": {
+    "src": "8dff7e276c66",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-127": {
+    "src": "1530897f1f0f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-004": {
+    "src": "72828c45d9b9",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-014": {
+    "src": "e2c2ecf355cc",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-016": {
+    "src": "cdccfb9c40c7",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-018": {
+    "src": "2152784e70e3",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-038": {
+    "src": "10f11d6f448b",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-063": {
+    "src": "c613e782e859",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-067": {
+    "src": "35153a2c735c",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-068": {
+    "src": "97868f1d607a",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-069": {
+    "src": "26588184f134",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-076": {
+    "src": "91ce888ed238",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-080": {
+    "src": "2073f1f89347",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-089": {
+    "src": "4fced8da5ea1",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-095": {
+    "src": "3cb3224e42e4",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-099": {
+    "src": "453cefc165d4",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-105": {
+    "src": "09d660079a94",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-107": {
+    "src": "5eadd9efdd5e",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-118": {
+    "src": "5ce87b2d41f4",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-008": {
+    "src": "da0a6f8d8aed",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-021": {
+    "src": "394a459dc11b",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-022": {
+    "src": "a15c82c11b02",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-023": {
+    "src": "c88257bc3b50",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-025": {
+    "src": "18ad05672ec7",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-028": {
+    "src": "e24e983bbdd8",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-031": {
+    "src": "e71bc9595c1a",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-032": {
+    "src": "ddfb0c558852",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-039": {
+    "src": "0e340ca410e9",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-043": {
+    "src": "4d08977d67d1",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-052": {
+    "src": "bd9747fbbc80",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-053": {
+    "src": "99946629eac3",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-057": {
+    "src": "968fa4db6170",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-063": {
+    "src": "0bcb058134fd",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-066": {
+    "src": "8b211367a04f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-067": {
+    "src": "ee329426e7a1",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-069": {
+    "src": "f1df8e6c3c18",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-070": {
+    "src": "8fc12c8c49d4",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-071": {
+    "src": "f2d2e84a11f5",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-077": {
+    "src": "1a1a188e90b8",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-078": {
+    "src": "b87002cb1ecb",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-080": {
+    "src": "35abba9af05a",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-083": {
+    "src": "d96cee12ef60",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-089": {
+    "src": "a51f4029aebc",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-090": {
+    "src": "419a93a65f69",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-094": {
+    "src": "70fb04051143",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-096": {
+    "src": "9807c22248ba",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-097": {
+    "src": "d7f5e423f802",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-098": {
+    "src": "d3c5b5484793",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-101": {
+    "src": "f5065760b940",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-109": {
+    "src": "344f78914330",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "calcbc-112": {
+    "src": "7faceacb2133",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-004": {
+    "src": "efc318b04c06",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-012": {
+    "src": "293e51c875c5",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-013": {
+    "src": "d2e1c5a7673f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-016": {
+    "src": "45db76a99cbc",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-018": {
+    "src": "6d45adc073cd",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-019": {
+    "src": "b58d16060dae",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-021": {
+    "src": "9a7cac3e4960",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-022": {
+    "src": "293994a98437",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-023": {
+    "src": "da57fc347fd9",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-024": {
+    "src": "cad3b45deda1",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-025": {
+    "src": "8d41f279253f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-026": {
+    "src": "0c4ff1e77d1b",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-030": {
+    "src": "9b08987dfc86",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-031": {
+    "src": "74d9d599304d",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-040": {
+    "src": "e6c23591598d",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-046": {
+    "src": "e603657cbb2c",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-050": {
+    "src": "15a1a1fec160",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-053": {
+    "src": "87a25a991438",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-055": {
+    "src": "100e96844450",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-056": {
+    "src": "afb3b1446510",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-057": {
+    "src": "d86e7523bd12",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-061": {
+    "src": "9c7b136bdc3b",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-063": {
+    "src": "bebe7edd335b",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-066": {
+    "src": "121698bb51b7",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-067": {
+    "src": "f6be650d153b",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-068": {
+    "src": "8da1e35624bd",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-075": {
+    "src": "323d80a31766",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-077": {
+    "src": "0cbb82c6dc42",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-081": {
+    "src": "8d7e4a497115",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-090": {
+    "src": "eb913fc68368",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-091": {
+    "src": "b90f8a95019c",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-092": {
+    "src": "0a93801a1d7f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-093": {
+    "src": "ea5d7f75315a",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-094": {
+    "src": "ef574fa9135f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-097": {
+    "src": "d780df314327",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-098": {
+    "src": "c523d1eb45b1",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-099": {
+    "src": "2b8c82dd8613",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-105": {
+    "src": "eecc4784b47b",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-106": {
+    "src": "f03e761baada",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-109": {
+    "src": "9aa6788ce2ef",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-110": {
+    "src": "c56628693fe3",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-114": {
+    "src": "f2d0fda3e938",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-117": {
+    "src": "90c0e7be41fb",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-119": {
+    "src": "33d121d0b3fb",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-124": {
+    "src": "809869ae856a",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-scenario-008": {
+    "src": "8721f5fe8a56",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-scenario-045": {
+    "src": "043d5d0c0613",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-007": {
+    "src": "5d3dbe0a97fd",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-014": {
+    "src": "b58a2455c224",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-019": {
+    "src": "a628007ff413",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-022": {
+    "src": "a2e9b10b208f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-025": {
+    "src": "a6dec3343e46",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-028": {
+    "src": "a15d1df51f99",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-034": {
+    "src": "a96ba301d453",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-042": {
+    "src": "ac8ee0b34ffe",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-scenario-031": {
+    "src": "e00dbbe8a891",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-scenario-002": {
+    "src": "362259e5a561",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-scenario-003": {
+    "src": "0c400bf88287",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-scenario-006": {
+    "src": "374903c28550",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-scenario-009": {
+    "src": "2fe379e80004",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-scenario-023": {
+    "src": "f49bb5f41c7d",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-scenario-030": {
+    "src": "aa53f1eba6d2",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-scenario-031": {
+    "src": "ce69043a7afc",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csa-113": {
+    "src": "b16c0f365129",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-011": {
+    "src": "dcbace57b8f6",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-012": {
+    "src": "b1541309510e",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-016": {
+    "src": "a0780cb708da",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-018": {
+    "src": "a41f584be990",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-020": {
+    "src": "4ac5351f74fb",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-023": {
+    "src": "d7f195d559cc",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-024": {
+    "src": "76305b4a4864",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-030": {
+    "src": "5c3f4123e5c1",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-037": {
+    "src": "5bdbde3dba7e",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-043": {
+    "src": "016f14d1eac3",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-045": {
+    "src": "b0a4a185fa3f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-047": {
+    "src": "b2f5d8672a7d",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-049": {
+    "src": "f27395894eda",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-020": {
+    "src": "840cfb1172ae",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-115": {
+    "src": "66db5002fb8f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-scenario-005": {
+    "src": "6d66bbce0d8b",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-126": {
+    "src": "63bd9930bf81",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-129": {
+    "src": "3f41170bfbfb",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "csp-scenario-035": {
+    "src": "bf3ec1f65113",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-scenario-007": {
+    "src": "ca4c20ee5fcd",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-scenario-052": {
+    "src": "6bb61286306a",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "precalc-scenario-054": {
+    "src": "7ae9116d1eea",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-017": {
+    "src": "f93063f64690",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-033": {
+    "src": "6e0f8477a4e2",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-039": {
+    "src": "3f8a282ce5dd",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-041": {
+    "src": "d7fa2fb911e9",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-042": {
+    "src": "52742c9d8362",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-043": {
+    "src": "d17ab2eb114e",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-044": {
+    "src": "ad228c87fe42",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-051": {
+    "src": "5761774cf967",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-054": {
+    "src": "5cb39bba85be",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-085": {
+    "src": "a3b7923b29fe",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-086": {
+    "src": "b1b86398a055",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-121": {
+    "src": "5ae6262532a0",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-122": {
+    "src": "e9d6d998e7c7",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  },
+  "stats-scenario-046": {
+    "src": "1d0705c5ca2f",
+    "map": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "answerOK": true
+  }
 }

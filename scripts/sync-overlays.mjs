@@ -401,6 +401,11 @@ for (const rel of OVERLAY_FILES) {
         if (dup && blank) report.orderAgreesWhy.both += 1;
         else if (dup) report.orderAgreesWhy.dup += 1;
         else report.orderAgreesWhy.blank += 1;
+      } else if (ATTESTATIONS[id] && ATTESTATIONS[id].src === want && ATTESTATIONS[id].answerOK !== false) {
+        // 指纹对不上，但有人读过并确认顺序一致（通常是 .4 与 0.4、每10人 与 every tenth、
+        // 100 万 与 1,000,000 这类写法差异把指纹弄脏了）。记录在案就不再进人读队列。
+        report.attested += 1;
+        report.attestedIds.push(id);
       } else {
         // 多重集真的对不上：机器唯一能给出"有问题"证据的一类，逐张人读。
         report.needsHuman.push(id);

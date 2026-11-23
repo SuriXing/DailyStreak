@@ -207,176 +207,28 @@ Regenerating leaves the committed data untouched unless the markdown changed, an
 ledger keys on a hash of each card's text, a real edit drops those cards back to `verified: false` until
 somebody reworks them.
 
-### How this bank is checked, and what is still weak
+### How the bank is checked
 
-Every commit runs the same gate, which has grown to cover: card shape (id sequence, four options with the right
-letters, no empty or duplicated options, no escape-hatch distractors), provenance fields, the answer letter
-distribution, the length of the correct option, duplicated stems across decks, source-versus-generated sync for
-both builders, an English overlay that must match the Chinese card it was translated from, and a difficulty level
-on every item. Two builders cannot write a deck that drops a source question or leaves an item untagged.
+`npm run precheck` runs every gate below; CI runs the same set on each push.
 
-Beyond the gates, the content has been through three adversarial passes, in which a reviewer solved every item
-from the stimulus before reading the key and then reported every defect it could find. They found and this
-repository fixed: a wrong tangent-secant application, a false Java claim inside a keyed explanation, two items
-whose stated misconception could not produce the number it showed, a chi-square explanation whose terms summed
-to 10.33 while claiming 8.67, an option that asserted the true conclusion with an invalid reason, a distractor
-that was a technically valid error bound, eleven distractors that were filler or absurd, two options copied
-verbatim from an earlier item, and one stem that pre-emptively falsified its own option. The passes also disagreed
-with each other once, about whether the second batch of scenario items was weak as a whole or only in clusters,
-and the item-level grading settled it in favour of the narrower reading.
+- **Card shape and provenance** - ids are consecutive and match the source item numbers, exactly four `A./B./C./D.`
+  lines, no empty or duplicated options, `答案：X` and `正确选项：…` agree character for character, a difficulty level on
+  every item, and an ID-shaped record of where each card came from.
+- **Answer balance** - no deck may park the correct option on one letter, and the correct option may not be the
+  longest one at a rate a student could exploit.
+- **Source and generated files agree** - both builders are re-run into a temporary directory and compared, so a
+  parser regression fails the commit instead of quietly shipping.
+- **English overlay** - every card's translation is pinned to a hash of the Chinese card it came from, so editing one
+  side without the other is a failure rather than a silent mismatch. Option order is compared between the two
+  languages by a language-neutral signature taken from inside the options (numbers, and identifiers written the same
+  way in both); where that signature carries no information, the order is recorded in
+  `scripts/overlay-attestations.json` after somebody reads the two versions, and the record is pinned to the same
+  hash - edit the Chinese and the record goes stale and the gate turns red until it is read again.
+- **A packer and a bundle check** - the decks are packed into one blob, and the pack is compared against the source
+  every run.
 
-What is still weak, stated plainly: the drill banks' hard tier is thin rather than absent (22 level-4 items across
-640, four to five per bank), and every one of them was written for this purpose rather than relabelled; the second
-batch of CSP scenario items leans on a handful of clusters that resolve to one concept despite a multi-clause
-stem - the clearest is two Create-task report items (48, 50), and three data-quality items (30, 31, 32)
-sit next to each other without overlapping exactly; the difficulty levels are rubric judgements with no student
-data behind them; and the browser smoke test cannot run in every environment, so its assertions are checked by
-inspection rather than by execution when the network to Supabase is unavailable.
-
-The English overlay deserves its own paragraph, because this is where the corrections keep coming from. The
-script that aligns it (`scripts/sync-overlays.mjs`) matches English option lines to Chinese ones by a
-language-neutral fingerprint taken from inside them (the numbers first, and since 2026-10-18 the identifiers as
-well), which only works when that material is distinctive: in one audit - a one-off measurement, not a running
-count - the number fingerprint verified the order automatically for about 229 of the 890
-option cards and could not judge the rest, so those were compared by eye, and three swapped answers fell out of
-that reading (precalculus 031, 039 and 046 - in each case the English `Answer:` pointed at a distractor while the
-Chinese was right). A fourth, `csp-125`, was found only after the fingerprint itself was repaired: it had been
-reading both `10⁻⁶` and `10⁻²` as the number 10, concluded the two options were indistinguishable, and skipped the
-card, so nothing ever compared its Chinese `A` (10⁻⁶, the correct option) with its English `A` (3×10⁻²). With
-superscripts and signs normalised the number fingerprint settled 601 of the 902 option cards, and since 2026-10-18
-the fingerprint is no longer numbers alone: language-neutral **identifiers** are folded into the same signature -
-`substring`, `ArrayList`, `toUpperCase`, `length()`, `int[]`, `Math.random`, `java.util.ArrayList` - but only in
-shapes both languages write verbatim (dotted paths, camel-case and Pascal-case names carrying a second capital,
-call-with-parens, all-caps constants and acronyms, array types, and a closed vocabulary of primitive types and JDK
-class names). Bare English words are deliberately *not* tokens: `for`, `while`, `static` and `finally` are prose on the English
-side and code on the Chinese side of the same cards, and taking them as words raises the decidable count by two
-(660 to 662) while pushing three already-decidable cards into the human queue as false alarms - `csa-scenario-010`
-(the Chinese writes 静态字段, the English `static field`), `csa-scenario-040` and `csa-scenario-050` (`finally`
-sitting on a different option) - which dilutes the one list where the machine claims to have evidence; a keyword is
-a token only when it is written as code (`for (`). One normalisation runs the other way and is kept: an acronym's
-plural falls back to its stem (`SDs` → `SD`), because the Chinese writes `SD` where the English writes `SDs`, and
-without it `stats-080` and `csp-033` fall out of the decidable group (660 → 658, 20 → 22). A second filter makes
-the English side structurally unable to manufacture a mismatch: an identifier only counts if it also appears
-somewhere among that card's Chinese options - measured, that removed 102 spurious regressions and cost nothing,
-while instead constraining the keywords to code context dropped the decidable count to 652, below the 660 that no
-keyword at all gives. The combined fingerprint now settles **660** of the 902: **304** outright,
-where the four fingerprints are distinct and the two multisets match so the script can re-derive the order, and
-another **356** because the two sides' fingerprint sequences already agree letter for letter, which is not a proof
-but is the order already being right. **20** cards have fingerprints on both sides that do not line up at all - the
-same twenty as before, not one card fell out of the decidable group into it - and those are the ones a person has to
-read. The remaining **222** have neither a digit nor an identifier among one side's four options, where the
-fingerprint carries no information: 202 of them have nothing in either language (plain prose options) and 20 have
-English identifiers that the Chinese translated into words, which the same-side filter drops rather than guesses
-about. The 559 that used to stand in this sentence was 898 minus the 339
-`--check` listed for review, which counts "not reported" as "proved"; `--check` now prints those three groups
-separately instead of one "skipped (N)" line, with the ids of the two a person has to act on, and it says in the
-same breath that none of it affects its exit code. A fifth wrong key, `csp-126`, came out of reading the 20-card
-list by hand rather than out of the tool: its English options were permuted against the Chinese, so `Answer: A`
-pointed at the
-systematic-picking distractor that the English explanation itself calls wrong, and the card is still on the list
-after the fix in this commit, because the English writes `tenth` where the Chinese writes `10` - which is exactly
-why the fingerprint could not see it in the first place. A further hazard is specific to
-this repository's build: an item is not option-rotated when its explanation mentions A/B/C/D, so *writing* a
-letter reference into an explanation changes how the item is built. Adding references in the wrong order is
-therefore not a documentation slip but a content error, and it happened four times in one sitting before anyone
-noticed. The gate now refuses it: a brief may not attach a mistake ("forgot", "mistook", "treated X as Y") to the
-letter that holds the correct option. Items whose stems carry a leftover line from the previous question (the
-"carrying on from the last item" cards) and one stem that merges two questions (calculus 112) are known and left
-alone; they are wording problems rather than wrong keys.
-
-### Which guarantees the machine enforces, and which are only a promise
-
-The paragraphs above say things like "the gate checks ...", and a reader cannot tell from them whether a given
-sentence is a script standing in the way or somebody who has to go and read for it. The table below takes that
-apart row by row: **each row is one guarantee**, "enforced by" names the mechanism that actually keeps it true
-(a script, or a human read), "fails when" is the trigger condition as the current code reads it, and "known blind
-spot" is the part that mechanism cannot reach. Every number in the table comes out of `npm run bank:stats`,
-`node scripts/sync-overlays.mjs --check`, `npm run test:session` and `npm run check:flashcards` rather than being
-transcribed by hand.
-
-| Guarantee | Enforced by | Fails when | Known blind spot |
-|---|---|---|---|
-| Card shape: the count the file header declares equals the number of cards; ids are consecutive and equal the source item numbers; exactly four `A./B./C./D.` lines; no empty option and no leftover label; `答案：X` and `正确选项：…` agree character for character | `check-flashcards.mjs` (`parseCards` / `checkIdSequence` / `checkSubjectCard`) | hand-edited data, a parser regression, a gap in the source numbering | shape only: the option order, the stem text and whether the answer is right are all outside what it knows |
-| Concept cards (564 of them) carry no option lines, and `level` is one of `core`/`advance`/`boundary` only | the same (`checkConceptCard`) | an option block leaks into a concept card, a `level` is misspelled | it recognises three literal values; whether the level is the right one is not its question |
-| When a stem says 上题/上式/上述/前一题 (*the previous item / the formula above / the above / the preceding question*), `front` must open with `【承接上题】` (*carrying on from the last item*) | the same (`checkBackReference`) | the carry-over line is deleted | it knows those four words; word it differently and this check has no object left to look at |
-| `source` is valid, `verified` agrees with the ledger hash, and the ledger holds no orphan ids | the same (`checkProvenance`) plus `scripts/flashcard-verification.json` (1466 cards registered, 1466 actually verified right now) | `front`/`back` edited without updating the ledger → the gate fails outright and prints the old and the new hash | it proves that this version of the text was read through once, and nothing about the quality of that read - whether a distractor's stated mistake really produces the number it shows is not a judgement a machine makes |
-| The `FlashcardSource` union still carries `'amc10-concept'` / `'ai-mcq'` | the same (`checkSourceUnion`) | a literal is deleted → the provenance label in the UI silently takes the wrong branch | it compares two strings; whether the source is actually filled in correctly is not in its hands (see the row above) |
-| The generated data stays in step with the `content/` sources | the same (`checkDeckSourceSync`: both generators rebuilt into a temp directory and compared character for character) | a source is edited and the generator chain is not re-run | it proves the products equal what the current sources rebuild to, and nothing about whether the items inside those sources are right |
-| The bundle's packed blob matches the deck data, and app code may not import a plain deck module | the same (re-pack, compare the unpacked content, plus `checkNoPlainDeckImport`) | cards are edited without a re-pack, or somebody imports a plain module back into the app | packing saves size and defeats `grep`, and that is all it does - the number it prints is nothing but the length of `deck-pack.ts` |
-| Answer-letter distribution: in every deck of 40 cards or more, each letter sits at 25% ± 10 percentage points | the same (`checkAnswerPositions`) | a regeneration crowds the answers onto one letter | concept cards have no answer letter and take no part; it constrains the aggregate, so no individual card is guaranteed anything |
-| The "correct option is the longest" rate: at most 40% per deck and 30% across the bank (a tie counts against the earliest of the longest options) | the same (`checkOptionLengthBias`) | option length starts leaking the answer again | again an aggregate only, so a single card's correct option may well be the longest; this measure reads higher than a strict "longest" count |
-| Scenario decks: at least 20 items, and at least 75% of stems carrying stimulus material (several lines, or 30+ characters) | the same (`checkScenarioDecks`) | one-step questions are used to make up the numbers | it stops the crudest degeneration only; it does not judge whether the scenario genuinely needs several steps |
-| Duplicate stems | the same (`checkDuplicateItems`: punctuation and whitespace stripped, first 80 characters compared) | copy-paste produces two cards with one stem | it catches stems that are identical after normalisation, and cannot see near-duplicates of one concept (the CSP clusters) |
-| Option shape: empty options, two options with identical text, and escape hatches of the 以上都不对/无法判断 (*none of the above / cannot be determined*) kind when one of them is a distractor | the same (`checkOptionShape`) | a generator or a hand edit produces such an option | the escape-hatch rule fires only when the option itself is short (12 characters or fewer), and a *correct* answer written that way is allowed |
-| An explanation may not attach a mistake to the letter that holds the correct option | the same (`checkBriefLetterReferences`) | an explanation pairs a letter with 漏/忘/误/把/当成 (*missed / forgot / mistook / treated as*) and that letter is the answer letter | the criterion is deliberately narrow: only that one set of mistake verbs counts, 正确/成立 (*correct / holds*) right after the letter exempts it, the English explanations' letter references are not checked at all, and a letter pointing at the **wrong distractor** (the explanation names the wrong one) it cannot see |
-| Difficulty: every drill card must carry a 1-4; no deck of 40 cards or more may put more than nine tenths of its items on one level; and **no deck may hold zero level-4 *or* zero level-1 items** | `check-flashcards.mjs` (`checkDifficulty` plus `checkDifficultyShape`) and the generators, which `throw` on a missing annotation | a missing annotation, a `0` or a `5`, a whole deck collapsed onto one level; or a deck's hardest tier hollowed out (`precalc-scenario` once held none, so the difficulty filter in that deck could not produce the top level at all while the gate stayed green, until somebody happened to look); or the mirror defect at the warm-up end (`csa-scenario` at `0/23/25/4` and `precalc-scenario` at `0/28/22/4` within the same two days, so a student who wanted a warm-up in those decks had to start at level 2) | scenario difficulty is not asserted card by card (`checkDifficulty` demands a level only on the non-`-scenario` decks, and the scenario side is held by the builder throwing plus the product-versus-source diff); whether the level is right is not the machine's judgement; fewer than three items at either end is one line on stderr rather than a failure (`LEVEL1_EMPTY`/`LEVEL1_THIN` and `LEVEL4_EMPTY`/`LEVEL4_THIN` are the engineering judgement "smallest usable number of items in that tier", not a statistical result, and the summary line reports both ends' totals and thinnest deck on every run, so the decks sitting at one or two level-1 items print a warning today). Also: moving items out of either end usually pulls a min down in the Deck family table above, so a red here often drags a README drift along with it |
-| The README's bank counts and its two self-descriptions: the decks-by-family table, the `N of M` column of the English coverage table, the sixteen percentages of the difficulty table, the four prose sentences that name a total, the three sizes in the bundle paragraph, and the assertion count in the smoke-test command block | `check-flashcards.mjs` (`checkReadmeBankCounts`, with the figures taken from `bank-stats.mjs`) | a hand-written number drifts after items are added; or a table header or a wording change stops parsing (that fails too, rather than letting the check lose its object) | it covers only what it recognises: the three tables, the four sentences, and - since 2026-10-18 - the bundle paragraph's three sizes and the smoke command's assertion count, both of which had been wrong for months without anybody noticing (the paragraph claimed 132 KB instead of 321 KB against a real 196 KB instead of 586 KB, and the command block claimed 30 assertions against 152 call sites). The remaining numbers in this README are still hand-kept and ungated |
-| The English overlay is structurally self-consistent: four option letters, the same keyed answer letter as the Chinese, a `Correct option` matching the option it names character for character, no Chinese characters left, no orphan ids, and a `src` hashing the current Chinese `front+back`; scenario items must be covered in full | `check-flashcards.mjs` (`checkFlashcardOverlay`) | the Chinese is edited and the English does not follow (`src` stops matching); a scenario card with no entry | it validates structure and self-consistency, **not the meaning of the translation** - `Answer: A` and `Correct option` can be wrong together, each corroborating the other (`csp-126` did exactly that until 2026-10-17: its English options were permuted and both fields pointed at the same wrong method while the gate stayed green); a drill or concept card with no entry only reports a fraction rather than failing. `src` is also recomputed mechanically by `sync-overlays.mjs --write`, **including for the cards that script could not align**, so that hash witnesses that the script was run and not that a human read this version of the English |
-| The English option order corresponds to the Chinese letter by letter | the number-plus-identifier fingerprint in `scripts/sync-overlays.mjs` (= `npm run check:overlays`) | `--check` exits non-zero when it needs to reorder options or recompute `src` | measured today over 902 option cards: **660** are decidable (**304** with a unique fingerprint and matching multisets on both sides, which proves the order - **282** of those were provable on numbers alone before 2026-10-18 and **22** more are provable only because identifiers joined the signature; **356** whose two fingerprint sequences already agree position by position, so the order was right to begin with - of those, **122** repeat a fingerprint, **56** have one option with no signal at all and **178** have both); **20** have fingerprints on both sides that do not line up at all, listed by id by `--check`, and **that is the real work queue** (the same twenty cards as before identifiers were added, so the wider fingerprint bought no false alarms); **222** have neither a digit nor an identifier among one side's four options, where the fingerprint carries no information and the machine cannot judge (before the repair this group was **silently dropped**, and it is now its own bucket, because it is "unmeasured" rather than "checked and fine"). Another five (`precalc-scenario-033/034/040/041/042`) cannot be ordered by the fingerprint itself and are ordered by the explicit permutation in `scripts/overlay-order-overrides.json`; they sit inside the three groups above and are not counted again. **Only those first two counters reach the exit code** - they are the "somebody edited the Chinese and did not run `--write`" states, one command away from fixed - and since 2026-10-18 that exit code is a gate: `check:overlays` runs inside `precheck`, in both git hooks and in the CI check job. Neither of the two record lists does, on purpose; a green `--check` therefore still does not mean the English order is right, only that nothing was left half-done |
-| The zh/en/es UI dictionaries have identical key sets, and the course content is covered | `scripts/check-i18n.mjs` (120 keys, 17 entries / 17 skills / 3 courses) | a key is added only to `zh`, or a course item is left untranslated | it checks that keys exist and that the sets are equal, never what a translation says; the English card overlay is not here (it is in the two `check-flashcards` rows) |
-| The practice page's filter and sort semantics, and the identity "the tiers summed plus the ungraded items equal the total" over the real bank | `scripts/test-session-logic.mjs` (60 tests, needs Node 22.15 or newer) | the semantics of `filterCards` / `availableDifficulties` / `orderCards` / `summarizePool` are broken | it tests the lib layer's return values only: no rendering, no clicking, no flipping |
-| The local bank chain (`content/local/` → `public/local-deck.json` → the card pool → the difficulty filter) | the round trip in the same script (it really runs the generator in a temp directory) plus `build-local-bank.mjs` skipping an item whose annotation is misspelled | a generator parse regression, a difficulty marker written wrong | **it has never run in a browser**: there is no `public/local-deck.json` on this machine and no `.env.local` to switch `EXPO_PUBLIC_LOCAL_DECK=1` on (off by default), so the fetch → pool → render hop is covered by unit tests alone |
-| End-to-end UI behaviour: the login gate, sign-up, check-in, the three tabs, difficulty multi-select and keyboard use, sorting, the bank overview's numbers, no horizontal overflow at 390px and 1280px, zero console errors | `scripts/smoke-test.js` (Playwright, 152 assertion call sites - `assert(...)` 125, `assertI18n` 20, `assertLabel` 7, counting neither the three declarations nor the two calls inside the helpers, and some of them sit in loops; printed by `npm run bank:stats` and checked against this file) | a dev server on 8081 (or `SMOKE_BASE`), an installed chromium, and a reachable Supabase for a real sign-up; the CI smoke job **skips the whole block** when the secrets are not configured (one warning line), and the script itself has no skip logic | the item counts and difficulty denominators are recomputed from the generated data, but the local deck hop is not in it; it does not compute contrast in the browser (that audit was a throwaway script that does not live in the repo); the test accounts are real registered users and clean themselves up only when an admin token is configured |
-| The UXE design contract: antd token consistency, light/dark symmetry, raw hex in components, three contrast groups | `.uxe/scripts/check.py` (= `npm run uxe:check`, run by both CI and `precheck`) | a hard-coded colour in a component, a missing token, an asymmetric light/dark pair, contrast below the threshold | a static check: it reads the tokens in `src/constants/theme.ts` and the literal colours in the component files, and the pixels that actually render are not in its hands |
-| Whether the content is correct: the answers themselves, whether a distractor's stated mistake really produces the number it displays, the mathematics in the explanations, the meaning of the English translation | **a human read** (three adversarial review passes plus the verification ledger) | only a person reading can find these; not one of them is a machine judgement | `check-flashcards` does not even know whether an item's answer is right, and the ledger proves only that somebody reviewed this version of the text |
-| Whether a difficulty level is right (each of the four judgements) | **a human read** (the criterion and the re-grade procedure are in `docs/difficulty-rubric.md`, with a real example at every level) | a reviewer recomputes independently against the rubric | the rubric grades expected work rather than measured difficulty; the machine asks only whether a level exists, whether it is 1-4, and whether the distribution has any spread |
-| The English option order for the **242** cards the fingerprint cannot decide | **a human read** (`sync-overlays.mjs --check` now prints the three groups separately and lists the ids in both the "needs a human" and the "no signal on one side" buckets) | - | the **20** cards with fingerprints on both sides that do not line up are the class the script can flag and therefore hand to a person, and they are the real work queue; for the **222** with no signal on one side the script has nothing to say and no lead to give, so somebody has to read the two languages side by side. All twenty were read card by card: **19** are notation differences (Chinese `.4` against English `0.4`, the literal `H0` read as the number 0, `1,000,000` split into 1/0/0, the superscript of `χ²` read as 2, `万元` against million, an English sentence that drops a number the Chinese states) and **1** (`csp-126`) was a real misalignment, since fixed (and still on the list after the fix, because the English writes `tenth` where the Chinese writes `10`, which the fingerprint cannot see) |
-| The README numbers and claims that those four regexes do not cover | **nobody** (whoever writes them is responsible) | - | the gate guarantees only the places it recognises; everything else is exactly as trustworthy as it reads |
-
-About the two overlay rows above: the README used to say "the fingerprint now proves the order for 559 of the 898
-option cards", and that sentence is gone, replaced by the three groups `--check` computes today. 559 was 898 minus
-the 339 cards `--check` listed for manual review, which counts "not reported" as "proved" - and that 339 was only
-the pile where both sides had numbers that would not line up (that figure has since moved on), while the remaining
-281 cards had no digits among one side's four options and were never reported at all. The current readings, after
-identifiers joined the fingerprint on 2026-10-18, are **660 decidable / 20 needing a human / 222 with no signal on
-one side** (the numbers were 601 / 20 / 281, the same twenty cards in the middle, and
-the 59 that moved were moved by identifiers alone: 49 of them CSA or CSP, the two code-heaviest families; three of
-those 59 - `csa-043`, `csa-047`, `csa-077` - went all the way from "no information" to "provable", which is the only
-status under which a swapped pair goes red). Within the 660, 304 have a unique fingerprint that proves the order and
-356 have fingerprint sequences that agree position by position, so the order was right already (not a proof, but
-right, which is why they are no longer raised as a problem); the **20** are the real work queue, because they are
-the one class where the machine has evidence of a mismatch, and `--check` lists them by id; the 222 are a different
-matter - the script has not "checked them and found nothing wrong", it has "found not one digit and not one
-identifier it can judge", so they are neither in the queue nor a green light.
-
-One of those twenty was a live error of exactly this shape: `csp-126`'s English options were out of order against
-the Chinese, so `Answer: A` landed on the "sort the data and take every tenth record" distractor (the Chinese A is
-"resample with replacement many times and record each median", and the English explanation itself says systematic
-picking is wrong), and the gate waved it through because all it asks is whether the English is internally
-consistent. It has since been fixed: the English option lines were reordered letter by letter against the Chinese
-(A resampling with replacement, B the every-tenth-record pick, C the Central Limit Theorem, D the group medians),
-`Answer: A` and `Correct option` followed onto the correct A, and not one character of the Chinese changed, so `src`
-did not either. The shared shape of this class is "structurally consistent, semantically displaced" - nothing but
-reading the two languages side by side finds it, and the card stays on the twenty-card list after the fix, because
-the English writes `tenth` where the Chinese writes `10`, a rewriting the fingerprint cannot see, so `--check`
-still cannot judge it.
-
-Which half of `--check` became a gate was a decision, not a default. The script had always exited non-zero on its
-two actionable counters - `src` needing a recompute, and options needing a reorder - and never on the three lists
-it prints for a human, but nothing ran it, so "English options permuted against the Chinese" was the one class of
-defect that only surfaced when somebody happened to remember (`csp-126` was found by reading a list by hand, and
-five cards shipped this way earlier). It is now `npm run check:overlays`, sitting right after `check:flashcards` in
-`precheck`, in the pre-commit and pre-push hooks that call `precheck`, and as its own step in the CI check job; it
-costs about 0.35 s because it only reads files. The 20 cards needing a human and the 222 with no signal on one side
-stay out of the exit code deliberately: a gate that is red every day for 242 cards nobody has time to read is a
-gate everybody learns to ignore, and `precheck` would never be green again. Both failure modes were negative-tested
-before this landed: permuting one card's English option lines while moving `Answer:`/`Correct option` with them
-leaves `check-flashcards` green (that is the `csp-126` shape) and `check:overlays` fails naming the card, and
-editing a Chinese explanation without touching the English fails both. Swapping two English option lines on a
-card **with no digits on either side** used to fail neither, and that was the blind spot this sentence was writing
-down; after identifiers joined the fingerprint it fails `check:overlays` whenever the two swapped lines carry
-different identifiers - negative-tested on `csa-077`, whose four options are `int` / `boolean` / `double` /
-`String`: swapping the first two lines while leaving `Answer: C` and `Correct option: double` untouched (nothing
-inside the English card contradicts itself, so `check-flashcards` stays green and the old fingerprint said nothing)
-is now a red naming `csa-077`, and `--write` puts the file back to its HEAD bytes. What remains blind is the 222-card
-group: two options that share a fingerprint, or two options with no fingerprint at all, are indistinguishable to any
-content-based comparison, so a swap between them is still invisible - the residual is stated here rather than
-discovered later.
-
-The criterion itself has to be written into the repository where a second person can independently re-derive it,
-rather than existing only inside the annotator's head: the difficulty half is in
-[docs/difficulty-rubric.md](docs/difficulty-rubric.md), and the UI half is enforced by `.uxe/scripts/check.py`
-(`npm run uxe:check`).
+What none of this establishes: that an answer is *right*. The gates check shape, sync and cross-language agreement;
+they never recompute a card. That is what the adversarial review passes and `docs/answer-audit-2026-11.md` are for.
 
 ### Difficulty, and what tagging it revealed
 
@@ -393,7 +245,7 @@ itself, with a worked example at every level and the judgement calls that go wro
 | Drill banks (640 items, five subjects) | 44–71% | 15–40% | 8–16% | 3–4% |
 | Scenario decks (262 items, five subjects) | 2–12% | 30–52% | 28–56% | 7–8% |
 
-The drill banks are still overwhelmingly level 1 and have little at the top; the scenario decks have almost
+The drill banks are still overwhelmingly level 1 and have little at the top (22 level-4 items across 640, four to five per bank); the scenario decks have almost
 nothing at the bottom and half their items at level 3. So the format difference is measured rather than asserted:
 the content written to require two to four steps really does require them, and the material generated in bulk as
 one-line questions really is one-line. The level-1 items added to the CSA and the precalculus scenario decks are the same
@@ -549,7 +401,7 @@ Two lint layers guard the i18n setup:
 - **Type level** — `en`/`es` dictionaries are typed against `zh`, so a missing or extra key fails `tsc`.
 - **ESLint `local/no-hardcoded-copy`** — hardcoded Chinese copy in `src/{app,components,hooks,lib}` fails lint; UI strings must go through `t()` (`src/i18n/` and the course base in `src/data/courses.ts` are exempt).
 
-Browser smoke test (Playwright): verifies the auth gate, sign-up, check-in, and all three tabs against a running dev server.
+Browser smoke test: Playwright, 152 assertion call sites - `assert(...)` 125, `assertI18n` 20, `assertLabel` 7 - verifying the auth gate, sign-up, check-in, and all three tabs against a running dev server.
 
 ```bash
 npx playwright install chromium   # once, after npm install

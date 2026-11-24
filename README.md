@@ -349,13 +349,11 @@ the UI then prefixed a second time. It also pinned the runtime parser down — a
 lines, so the option block is located by the first `A. ` line instead of assuming line two.
 
 The deck check also keeps the two gaming holes closed: every deck has to keep each answer letter near
-25% so guessing "always B" scores like random, and the correct option may not be the longest more than
-40% of the time per deck (30% overall) so option length does not signal the answer. That metric counts a
-tie as the longest option and charges it to the first of the tied ones, which reads higher than "uniquely
-longest"; the decks currently sit at 28–36% and the bank at 26%, or 13–28% and 20% on the stricter
-reading. Scenario decks have their own gate: at least 20 items, and at least 75% of stems at least 30
-characters, so a single-step drill cannot be relabelled as a scenario item; none of them ever has the
-correct option as the longest under either reading.
+25%, so that guessing "always B" scores like random, and the correct option may not be the longest option
+in more than 40% of a deck's items (30% across the bank), so that length does not signal the answer. The
+metric counts a tie as the longest option and charges it to the first of the tied ones, which reads higher
+than "uniquely longest". Scenario decks have their own gate: at least 20 items, and at least 75% of stems
+at least 30 characters, so that a single-step drill cannot be relabelled as a scenario item.
 
 `content/` is the source and `src/data/*.ts` is the product, and the two are now compared on every check:
 the gate rebuilds both deck builders into a temporary directory and diffs the result against the committed

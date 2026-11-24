@@ -120,24 +120,24 @@ English says the same thing":
   missing entry on a concept or drill card is reported as a fraction rather than failing.
 - Option *order* across the two languages is only partly machine-checkable. `sync-overlays.mjs
   --check` compares English option lines to Chinese ones by a language-neutral fingerprint (numbers,
-  and since 2026-10-18 also identifiers such as dotted paths, camel/Pascal names, `name(` forms,
-  ALL_CAPS, `int[]` and a closed list of primitive and JDK types). Over the 902 option cards it
-  decides 660 — 304 outright, where the four fingerprints are distinct and the two multisets match,
-  and another 356 whose fingerprint sequences already agree position by position, which is not a
-  proof but is the order being right. 20 cards have fingerprints on both sides that do not line up and
-  are listed by id for a person to read. The remaining 222 have neither a digit nor an identifier
-  among one side's four options: the fingerprint carries no information there, so the machine can
-  neither prove nor flag the order and only a human comparing the two languages can settle it.
-- The gate validates each language against itself. A swap between two options that share an empty
-  fingerprint, with `Answer:` and `Correct option` moved along, is invisible to every check in this
-  repository — that is the residual 222 above, not a claim that they are wrong.
-- Five cards (`precalc-scenario-033/034/040/041/042`) cannot be ordered by the fingerprint at all and
-  are ordered by the explicit permutation in scripts/overlay-order-overrides.json.
+  and identifiers such as dotted paths, camel/Pascal names, `name(` forms, ALL_CAPS, `int[]` and a
+  closed list of primitive and JDK types). Where the options carry no such material the signature has
+  no information, so the order cannot be proved or flagged mechanically; those cards are read by a
+  person and the reading is recorded in scripts/overlay-attestations.json, pinned to a hash of the
+  Chinese card so that editing that card invalidates the record and turns the gate red until somebody
+  reads the two versions again.
+- The gate validates each language against itself. A swap between two options that carry no
+  fingerprint material, with `Answer:` and `Correct option` moved along, is invisible to any content
+  comparison; the attestation table above is what covers that class, and it records what a reader saw
+  rather than what a machine measured.
+- A few cards are ordered by an explicit permutation in scripts/overlay-order-overrides.json, applied
+  only when the fingerprint confirms it, so re-running the tool cannot rotate them back.
 
 So: the Chinese and English are kept in step structurally by tooling, and the option order is decided
-for 660 of the 902 option cards (proven for 304, already-agreeing for 356). Nothing here proves the
-*meaning* of a translation, and for the other 242 cards nothing proves the order either; the overlays
-remain AI translations that have been read in part, not certified.
+mechanically wherever the options carry comparable material, by record where they do not. Nothing here
+proves the *meaning* of a translation, and nothing proves that any single answer is correct - that is
+what the review passes and docs/answer-audit-2026-11.md are for. The overlays remain AI translations
+that have been read in part, not certified.
 
 Difficulty annotations
 ----------------------

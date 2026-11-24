@@ -546,7 +546,9 @@ if (report.attestedAnswerBad.length) {
 }
 console.log(
   `\n  （上面三张清单是记录，永不进退出码：红只看「src 重算」与「选项重排」两项。` +
-    `把它们做成红灯，${report.needsHuman.length + report.bySideNoSignal.length} 张卡会让门禁每天红一次，然后没人再看它。）`,
+    `理由不是这些缺口不重要，而是"每天红一次的红灯"没有人会读；把这批卡变成可判的办法是` +
+    `scripts/overlay-attestations.json——人读过一次，记录就钉在那张卡的哈希上，` +
+    `此后每次运行都按记录复核，记录过期则红。目前还有 ${report.needsHuman.length + report.bySideNoSignal.length} 张未记录。）`,
 );
 
 // 门禁结论：只有"需要动手却没动手"的两项算失败，且逐张点名过（见上面的 id 清单）。

@@ -1,0 +1,351 @@
+{
+ "_note": "英文题干保真度复核记录：id → 复核当时中文卡的哈希。src 对得上表示\"这两版被同一个人读过并确认题意一致\"；中文卡一改，记录作废，需要重新读。注意这份记录证明的是\"有人读过并认为一致\"，不是\"机器证明了一致\"。",
+ "csa-001": {
+  "src": "5aa41c17c9e0",
+  "ok": true
+ },
+ "csa-002": {
+  "src": "371e88d4546c",
+  "ok": true
+ },
+ "csa-003": {
+  "src": "5040b3293e2a",
+  "ok": true
+ },
+ "csa-004": {
+  "src": "6ed24f15633e",
+  "ok": true
+ },
+ "csa-005": {
+  "src": "b807080ef988",
+  "ok": true
+ },
+ "csa-006": {
+  "src": "7bc61cfc8624",
+  "ok": true
+ },
+ "csa-007": {
+  "src": "6486fdbd5a1c",
+  "ok": true
+ },
+ "csa-008": {
+  "src": "9c863527d445",
+  "ok": true
+ },
+ "csa-009": {
+  "src": "788ba62825ef",
+  "ok": true
+ },
+ "csa-010": {
+  "src": "012ff5f19735",
+  "ok": true
+ },
+ "csa-011": {
+  "src": "44ac42529b0e",
+  "ok": true
+ },
+ "csa-012": {
+  "src": "a9914e6f8e15",
+  "ok": true
+ },
+ "csa-013": {
+  "src": "bb9e79b20c0a",
+  "ok": true
+ },
+ "csa-014": {
+  "src": "970bc31e7145",
+  "ok": true
+ },
+ "csa-015": {
+  "src": "ce4ed74b62a5",
+  "ok": true
+ },
+ "csa-016": {
+  "src": "4319ffe7fa99",
+  "ok": true
+ },
+ "csa-017": {
+  "src": "c98a7dd0d322",
+  "ok": true
+ },
+ "csa-018": {
+  "src": "dbfe80a37a7c",
+  "ok": true
+ },
+ "csa-019": {
+  "src": "ef42fd5e9f20",
+  "ok": true
+ },
+ "csa-020": {
+  "src": "7f32e9c68267",
+  "ok": true
+ },
+ "csa-021": {
+  "src": "fe39c0b6837d",
+  "ok": true
+ },
+ "csa-022": {
+  "src": "00dd3047193b",
+  "ok": true
+ },
+ "csa-023": {
+  "src": "0eb80a323ab9",
+  "ok": true
+ },
+ "csa-024": {
+  "src": "013563ea6681",
+  "ok": true
+ },
+ "csa-025": {
+  "src": "aec0106f9984",
+  "ok": true
+ },
+ "csa-026": {
+  "src": "e14b6be3319b",
+  "ok": true
+ },
+ "csa-027": {
+  "src": "3d6293447d40",
+  "ok": true
+ },
+ "csa-028": {
+  "src": "4b4103c5be9b",
+  "ok": true
+ },
+ "csa-029": {
+  "src": "ff8d1addd831",
+  "ok": true
+ },
+ "csa-030": {
+  "src": "df521b5d4a02",
+  "ok": true
+ },
+ "csa-031": {
+  "src": "b7560b2fedb4",
+  "ok": true
+ },
+ "csa-032": {
+  "src": "41afa5efecec",
+  "ok": true
+ },
+ "csa-033": {
+  "src": "dbef96e3eb43",
+  "ok": true
+ },
+ "csa-034": {
+  "src": "d4de40142118",
+  "ok": true
+ },
+ "csa-035": {
+  "src": "c2cc505ed6a9",
+  "ok": true
+ },
+ "csa-036": {
+  "src": "163161588b39",
+  "ok": true
+ },
+ "csa-037": {
+  "src": "625d22952a9d",
+  "ok": true
+ },
+ "csa-038": {
+  "src": "f3e64a03e5d5",
+  "ok": true
+ },
+ "csa-039": {
+  "src": "a40917f2fc3d",
+  "ok": true
+ },
+ "csa-040": {
+  "src": "d2da8b12f9cd",
+  "ok": true
+ },
+ "csa-scenario-001": {
+  "src": "573fddcadb43",
+  "ok": true
+ },
+ "csa-scenario-002": {
+  "src": "21fce51709db",
+  "ok": true
+ },
+ "csa-scenario-003": {
+  "src": "f9d8e0955ca6",
+  "ok": true
+ },
+ "csa-scenario-004": {
+  "src": "82061d527b70",
+  "ok": true
+ },
+ "csa-scenario-005": {
+  "src": "c9bf046c2620",
+  "ok": true
+ },
+ "csa-scenario-006": {
+  "src": "e8607461799e",
+  "ok": true
+ },
+ "csa-scenario-007": {
+  "src": "1129b86a9b05",
+  "ok": true
+ },
+ "csa-scenario-008": {
+  "src": "8721f5fe8a56",
+  "ok": true
+ },
+ "csa-scenario-009": {
+  "src": "49d0c171cee6",
+  "ok": true
+ },
+ "csa-scenario-010": {
+  "src": "d54c0ff358ea",
+  "ok": true
+ },
+ "csa-scenario-011": {
+  "src": "41c1f6b57e43",
+  "ok": true
+ },
+ "csa-scenario-012": {
+  "src": "65c7f72a03e9",
+  "ok": true
+ },
+ "csp-001": {
+  "src": "3781b70119a0",
+  "ok": true
+ },
+ "csp-033": {
+  "src": "6fa694048115",
+  "ok": true
+ },
+ "csp-065": {
+  "src": "1aa3208f9f37",
+  "ok": true
+ },
+ "csp-097": {
+  "src": "49295decc26f",
+  "ok": true
+ },
+ "precalc-001": {
+  "src": "32ab1b85c42d",
+  "ok": true
+ },
+ "precalc-033": {
+  "src": "f90ce300d8de",
+  "ok": true
+ },
+ "precalc-065": {
+  "src": "580800bef410",
+  "ok": true
+ },
+ "precalc-097": {
+  "src": "60118fac76d7",
+  "ok": true
+ },
+ "calcbc-001": {
+  "src": "fb4d81d430c8",
+  "ok": true
+ },
+ "calcbc-033": {
+  "src": "5264c4cfa3e2",
+  "ok": true
+ },
+ "calcbc-065": {
+  "src": "91a3383521ea",
+  "ok": true
+ },
+ "calcbc-097": {
+  "src": "d7f5e423f802",
+  "ok": true
+ },
+ "stats-001": {
+  "src": "e80d65e77ce8",
+  "ok": true
+ },
+ "stats-033": {
+  "src": "6e0f8477a4e2",
+  "ok": true
+ },
+ "stats-065": {
+  "src": "5c3a1e01517e",
+  "ok": true
+ },
+ "stats-097": {
+  "src": "d780df314327",
+  "ok": true
+ },
+ "csa-scenario-014": {
+  "src": "b0b1de164eae",
+  "ok": true
+ },
+ "csa-scenario-027": {
+  "src": "7086dd4396af",
+  "ok": true
+ },
+ "csa-scenario-040": {
+  "src": "8965012f3f10",
+  "ok": true
+ },
+ "csp-scenario-001": {
+  "src": "dd7c391f805e",
+  "ok": true
+ },
+ "csp-scenario-013": {
+  "src": "18515f95a366",
+  "ok": true
+ },
+ "csp-scenario-025": {
+  "src": "a6dec3343e46",
+  "ok": true
+ },
+ "csp-scenario-037": {
+  "src": "5bdbde3dba7e",
+  "ok": true
+ },
+ "precalc-scenario-001": {
+  "src": "b6c254baa108",
+  "ok": true
+ },
+ "precalc-scenario-015": {
+  "src": "e084fd13811c",
+  "ok": true
+ },
+ "precalc-scenario-029": {
+  "src": "0199cafad5fc",
+  "ok": true
+ },
+ "precalc-scenario-043": {
+  "src": "336926bf2bc6",
+  "ok": true
+ },
+ "calcbc-scenario-001": {
+  "src": "080d435aea94",
+  "ok": true
+ },
+ "calcbc-scenario-014": {
+  "src": "8b179bd4f456",
+  "ok": true
+ },
+ "calcbc-scenario-027": {
+  "src": "5126262f4c2b",
+  "ok": true
+ },
+ "calcbc-scenario-040": {
+  "src": "3b97e6003ab6",
+  "ok": true
+ },
+ "stats-scenario-001": {
+  "src": "bad515817498",
+  "ok": true
+ },
+ "stats-scenario-013": {
+  "src": "8e7d0b060754",
+  "ok": true
+ },
+ "stats-scenario-025": {
+  "src": "a7b6ae06b9d1",
+  "ok": true
+ },
+ "stats-scenario-037": {
+  "src": "79eb58c15ae4",
+  "ok": true
+ }
+}

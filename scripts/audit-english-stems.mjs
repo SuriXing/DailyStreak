@@ -40,12 +40,20 @@ const OVERLAYS = [
  * 覆盖层直接用正则读，而不是 import：`flashcard-i18n.ts` 内部用的是无扩展名 import，
  * 那是 TypeScript/Metro 的解析方式，Node 的 ESM 解析器会拒绝。这里只取 front/back 两个字段。
  */
+
+/** 覆盖层条目可能用单引号或双引号，两种都要能读。 */
+const ENTRY =
+  /['"]([a-z0-9-]+)['"]\s*:\s*\{\s*front\s*:\s*(['"])((?:\\.|(?!\2).)*)\2\s*,\s*back\s*:\s*(['"])((?:\\.|(?!\4).)*)\4/g;
+const unescape = (t) =>
+  t.replace(/\\n/g, '\n').replace(/\\"/g, '"').replace(/\\'/g, "'").replace(/\\\\/g, '\\');
+
 function readOverlay() {
   const entries = new Map();
   for (const rel of OVERLAYS) {
     const text = readFileSync(path.join(root, rel), 'utf8');
-    for (const m of text.matchAll(/"([a-z0-9-]+)":\s*\{\s*front:\s*("(?:[^"\\]|\\.)*"),\s*back:\s*("(?:[^"\\]|\\.)*")/g)) {
-      entries.set(m[1], { front: JSON.parse(m[2]), back: JSON.parse(m[3]) });
+    // 概念卡用单引号、练习与情境卡用双引号，两种都要接
+    for (const m of text.matchAll(ENTRY)) {
+      entries.set(m[1], { front: unescape(m[3]), back: unescape(m[5]) });
     }
   }
   return entries;

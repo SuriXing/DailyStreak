@@ -90,7 +90,7 @@ DailyStreak ships three locales: **中文 (zh, base)**, **English (en)**, and **
 - `src/i18n/content/{en,es}.ts` — translations of course content (lesson bodies, questions, options, explanations, skills, course descriptions). The Chinese text in `courses.ts` is the fallback whenever an overlay entry is missing.
 - `src/i18n/context.tsx` — `I18nProvider` + `useI18n()` (`t`, `locale`, `setLocale`, `formatDate`). Device language is detected via `expo-localization` on first launch; the manual choice from **Profile → Language** is persisted to AsyncStorage.
 - `src/i18n/core.ts` — `t()` with `{param}` interpolation, `Intl.PluralRules` plural forms (a dictionary entry may hold per-category templates; no key uses one today), `Intl.DateTimeFormat` dates, and the course-content localizer.
-- `src/data/flashcard-i18n.ts`, `src/data/flashcard-i18n-scenario.ts` — per-card translations keyed by card id: the AMC 10 concept cards in the first file, the 262 scenario items in the second, kept apart so the two card families never move each other's text. `localizeFlashcard()` returns the Chinese card whenever the entry is missing, so a half-translated deck degrades card by card instead of breaking.
+- `src/data/flashcard-i18n.ts`, `src/data/flashcard-i18n-scenario.ts` — per-card translations keyed by card id: the AMC 10 concept cards in the first file, the 266 scenario items in the second, kept apart so the two card families never move each other's text. `localizeFlashcard()` returns the Chinese card whenever the entry is missing, so a half-translated deck degrades card by card instead of breaking.
 - `npm run i18n:check` — CI-friendly completeness audit: dictionary key parity across locales and full course-content coverage.
 - `npm run check:flashcards` — the deck gate; it also holds the overlay to a structural standard: an entry for every scenario card, the same four option letters, the same keyed answer letter as the Chinese, an English `Correct option` matching the option it names, no Chinese characters left, and no entry pointing at a card that does not exist.
 
@@ -177,13 +177,13 @@ One thing worth knowing before trusting either: the Metro bundle *filename* look
 
 ## Flashcard Question Bank
 
-The 1466 practice cards are generated data, not copy typed into the app:
+The 1470 practice cards are generated data, not copy typed into the app:
 
 | Decks | Cards | Source material | Generator |
 |---|---|---|---|
 | AMC 10（算术与数论 / 代数·函数·数列 / 几何 / 组合·概率 / 综合·策略） | 564 | the `2*-Flashcards-*.md` files of the AMC 10 material pack | `scripts/build-amc10-flashcards.js` |
 | AP CSA, CSP, Precalculus, Calculus BC, Statistics | 640 | the `*原创选择题*.md` banks plus their answer keys | `scripts/build-subject-decks.js` |
-| 五科情境题（`*-scenario`） | 262 | authored for this repo: stimulus plus two to four reasoning steps per item | `scripts/build-subject-decks.js` |
+| 五科情境题（`*-scenario`） | 266 | authored for this repo: stimulus plus two to four reasoning steps per item | `scripts/build-subject-decks.js` |
 
 Those numbers are not typed here by hand: `npm run bank:stats` computes every count in this
 section from the generated data, and `npm run check:flashcards` fails when this table, the English
@@ -232,7 +232,7 @@ they never recompute a card. That is what the adversarial review passes and `doc
 
 ### Difficulty, and what tagging it revealed
 
-All 902 drill and scenario items carry a `difficulty` from 1 to 4, assigned against the rubric written into
+All 906 drill and scenario items carry a `difficulty` from 1 to 4, assigned against the rubric written into
 `content/subject-banks/difficulty.json` and enforced by the gate. The levels are a rubric judgement, not an
 empirical calibration: nobody has answered these items and had their score recorded, so read them as "how much
 work this asks for", not as "how often students get it wrong". Two independent sets of reviewers graded the two
@@ -243,7 +243,7 @@ itself, with a worked example at every level and the judgement calls that go wro
 | Deck family | Level 1 | Level 2 | Level 3 | Level 4 |
 |---|---|---|---|---|
 | Drill banks (640 items, five subjects) | 44–71% | 15–40% | 8–16% | 3–4% |
-| Scenario decks (262 items, five subjects) | 2–12% | 30–52% | 28–56% | 7–8% |
+| Scenario decks (266 items, five subjects) | 5–12% | 30–52% | 28–56% | 7–8% |
 
 The drill banks are still overwhelmingly level 1 and have little at the top (22 level-4 items across 640, four to five per bank); the scenario decks have almost
 nothing at the bottom and half their items at level 3. So the format difference is measured rather than asserted:
@@ -276,7 +276,7 @@ other two:
 |---|---|---|---|
 | AMC 10 concept cards | `src/data/flashcard-i18n.ts` | 564 of 564 | complete |
 | Drill banks | `src/data/flashcard-i18n-drill.ts` | 640 of 640 | complete |
-| Scenario decks | `src/data/flashcard-i18n-scenario.ts` | 262 of 262 | required by the gate |
+| Scenario decks | `src/data/flashcard-i18n-scenario.ts` | 266 of 266 | required by the gate |
 
 `localizeFlashcard()` falls through the layers and returns the Chinese card whenever an entry is missing, so a
 half-translated deck degrades card by card rather than breaking. The gate enforces full coverage only for the
@@ -332,8 +332,8 @@ npm run check:flashcards   # 声明张数 / id 连续且等于源题号 / 四个
 
 The app does not import the generated deck modules directly. `scripts/pack-decks.mjs` packs them into
 `src/data/deck-pack.ts` — a gzip+base64 blob that `src/data/deck-pack-loader.ts` unpacks at startup — and
-`src/data/flashcards.ts` imports only that loader. The packed form is 196 KB instead of 586 KB of plain
-object literals, which takes about 390 KB off the web bundle and keeps the card text out of a
+`src/data/flashcards.ts` imports only that loader. The packed form is 197 KB instead of 589 KB of plain
+object literals, which takes about 392 KB off the web bundle and keeps the card text out of a
 straightforward grep of the shipped JS. That is obfuscation, not protection: the app has to unpack it, so
 anybody can. The plain modules stay in the repo because the deck check reads them.
 

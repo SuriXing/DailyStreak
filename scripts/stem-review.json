@@ -1195,5 +1195,157 @@
  "csp-130": {
   "src": "334ed8673d81",
   "ok": true
+ },
+ "precalc-002": {
+  "src": "ff83292368ce",
+  "ok": true
+ },
+ "precalc-003": {
+  "src": "e14f75c64a28",
+  "ok": true
+ },
+ "precalc-004": {
+  "src": "72828c45d9b9",
+  "ok": true
+ },
+ "precalc-005": {
+  "src": "337b684356dd",
+  "ok": true
+ },
+ "precalc-006": {
+  "src": "7d00df62870b",
+  "ok": true
+ },
+ "precalc-007": {
+  "src": "bfcc794c708e",
+  "ok": true
+ },
+ "precalc-008": {
+  "src": "ce8136c78ca3",
+  "ok": true
+ },
+ "precalc-009": {
+  "src": "19108c67e063",
+  "ok": true
+ },
+ "precalc-010": {
+  "src": "2b46bed24931",
+  "ok": true
+ },
+ "precalc-011": {
+  "src": "7b2a3cd240a0",
+  "ok": true
+ },
+ "precalc-012": {
+  "src": "d0e606908edb",
+  "ok": true
+ },
+ "precalc-013": {
+  "src": "8f177fce99b7",
+  "ok": true
+ },
+ "precalc-014": {
+  "src": "e2c2ecf355cc",
+  "ok": true
+ },
+ "precalc-015": {
+  "src": "6a71a70d080f",
+  "ok": true
+ },
+ "precalc-016": {
+  "src": "cdccfb9c40c7",
+  "ok": true
+ },
+ "precalc-017": {
+  "src": "5b41ecf4fe84",
+  "ok": true
+ },
+ "precalc-018": {
+  "src": "2152784e70e3",
+  "ok": true
+ },
+ "precalc-019": {
+  "src": "bb3a72e2602b",
+  "ok": true
+ },
+ "precalc-020": {
+  "src": "553fdbe04cd7",
+  "ok": true
+ },
+ "precalc-021": {
+  "src": "f9e616306285",
+  "ok": true
+ },
+ "precalc-022": {
+  "src": "1f809dbb516e",
+  "ok": true
+ },
+ "precalc-023": {
+  "src": "07c37be2424f",
+  "ok": true
+ },
+ "precalc-024": {
+  "src": "3067b7309d0b",
+  "ok": true
+ },
+ "precalc-025": {
+  "src": "76064454a6b4",
+  "ok": true
+ },
+ "precalc-026": {
+  "src": "d79eddbfe07e",
+  "ok": true
+ },
+ "precalc-027": {
+  "src": "d3c776f03248",
+  "ok": true
+ },
+ "precalc-028": {
+  "src": "cc7c8e404e21",
+  "ok": true
+ },
+ "precalc-029": {
+  "src": "16dfe3478b71",
+  "ok": true
+ },
+ "precalc-030": {
+  "src": "afc0ac902ab4",
+  "ok": true
+ },
+ "precalc-031": {
+  "src": "075c89592936",
+  "ok": true
+ },
+ "precalc-032": {
+  "src": "0d16c1641bfd",
+  "ok": true
+ },
+ "precalc-034": {
+  "src": "03a0c7cd85fd",
+  "ok": true
+ },
+ "precalc-035": {
+  "src": "ff7e16039733",
+  "ok": true
+ },
+ "precalc-036": {
+  "src": "a9de463e201b",
+  "ok": true
+ },
+ "precalc-037": {
+  "src": "44c6c60eab16",
+  "ok": true
+ },
+ "precalc-038": {
+  "src": "10f11d6f448b",
+  "ok": true
+ },
+ "precalc-039": {
+  "src": "3fe55c9a0f33",
+  "ok": true
+ },
+ "precalc-040": {
+  "src": "4ef23a4e6d51",
+  "ok": true
  }
 }

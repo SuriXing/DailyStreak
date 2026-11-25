@@ -1691,5 +1691,197 @@
  "precalc-128": {
   "src": "e49730f79242",
   "ok": true
+ },
+ "calcbc-002": {
+  "src": "88def1b94b7c",
+  "ok": true
+ },
+ "calcbc-003": {
+  "src": "be15abcdcfd9",
+  "ok": true
+ },
+ "calcbc-004": {
+  "src": "035c97113dd0",
+  "ok": true
+ },
+ "calcbc-005": {
+  "src": "481f4e4b990e",
+  "ok": true
+ },
+ "calcbc-006": {
+  "src": "082756873df9",
+  "ok": true
+ },
+ "calcbc-007": {
+  "src": "7942a6176d1b",
+  "ok": true
+ },
+ "calcbc-008": {
+  "src": "da0a6f8d8aed",
+  "ok": true
+ },
+ "calcbc-009": {
+  "src": "e435af1b5d4c",
+  "ok": true
+ },
+ "calcbc-010": {
+  "src": "be889364bcb3",
+  "ok": true
+ },
+ "calcbc-011": {
+  "src": "7a26344de418",
+  "ok": true
+ },
+ "calcbc-012": {
+  "src": "266a66154f90",
+  "ok": true
+ },
+ "calcbc-013": {
+  "src": "3eb27fd386de",
+  "ok": true
+ },
+ "calcbc-014": {
+  "src": "f8ef6a8da890",
+  "ok": true
+ },
+ "calcbc-015": {
+  "src": "0fdfb49916e7",
+  "ok": true
+ },
+ "calcbc-016": {
+  "src": "7d1921351761",
+  "ok": true
+ },
+ "calcbc-017": {
+  "src": "620a30da3234",
+  "ok": true
+ },
+ "calcbc-018": {
+  "src": "1c85060e0324",
+  "ok": true
+ },
+ "calcbc-019": {
+  "src": "0ffb0be9c635",
+  "ok": true
+ },
+ "calcbc-020": {
+  "src": "d5c28508bbe8",
+  "ok": true
+ },
+ "calcbc-021": {
+  "src": "394a459dc11b",
+  "ok": true
+ },
+ "calcbc-022": {
+  "src": "a15c82c11b02",
+  "ok": true
+ },
+ "calcbc-023": {
+  "src": "c88257bc3b50",
+  "ok": true
+ },
+ "calcbc-024": {
+  "src": "cd5582a7f8dc",
+  "ok": true
+ },
+ "calcbc-025": {
+  "src": "18ad05672ec7",
+  "ok": true
+ },
+ "calcbc-026": {
+  "src": "b2730e2e7b13",
+  "ok": true
+ },
+ "calcbc-027": {
+  "src": "51646a882d38",
+  "ok": true
+ },
+ "calcbc-028": {
+  "src": "e24e983bbdd8",
+  "ok": true
+ },
+ "calcbc-029": {
+  "src": "3d50e425c1b5",
+  "ok": true
+ },
+ "calcbc-030": {
+  "src": "482fadf69462",
+  "ok": true
+ },
+ "calcbc-031": {
+  "src": "e71bc9595c1a",
+  "ok": true
+ },
+ "calcbc-032": {
+  "src": "ddfb0c558852",
+  "ok": true
+ },
+ "calcbc-034": {
+  "src": "c7b04ae09dbb",
+  "ok": true
+ },
+ "calcbc-035": {
+  "src": "771a8e095bcd",
+  "ok": true
+ },
+ "calcbc-036": {
+  "src": "d6564b587116",
+  "ok": true
+ },
+ "calcbc-037": {
+  "src": "47e0a8c7233e",
+  "ok": true
+ },
+ "calcbc-038": {
+  "src": "8fb9da696689",
+  "ok": true
+ },
+ "calcbc-039": {
+  "src": "0e340ca410e9",
+  "ok": true
+ },
+ "calcbc-040": {
+  "src": "59140e81d3ad",
+  "ok": true
+ },
+ "calcbc-041": {
+  "src": "6119f6f84690",
+  "ok": true
+ },
+ "calcbc-042": {
+  "src": "86f622b56466",
+  "ok": true
+ },
+ "calcbc-043": {
+  "src": "4d08977d67d1",
+  "ok": true
+ },
+ "calcbc-044": {
+  "src": "760d193969da",
+  "ok": true
+ },
+ "calcbc-045": {
+  "src": "47399c0fdae1",
+  "ok": true
+ },
+ "calcbc-046": {
+  "src": "4757fbdd7739",
+  "ok": true
+ },
+ "calcbc-047": {
+  "src": "aeda455a75dd",
+  "ok": true
+ },
+ "calcbc-048": {
+  "src": "f44403275279",
+  "ok": true
+ },
+ "calcbc-049": {
+  "src": "cd14d0c6b6ab",
+  "ok": true
+ },
+ "calcbc-050": {
+  "src": "1c5b0dd1068e",
+  "ok": true
  }
 }

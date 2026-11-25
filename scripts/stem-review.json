@@ -2187,5 +2187,197 @@
  "calcbc-128": {
   "src": "997b62cc3a73",
   "ok": true
+ },
+ "stats-002": {
+  "src": "01ef5ea5979b",
+  "ok": true
+ },
+ "stats-003": {
+  "src": "8a8090449196",
+  "ok": true
+ },
+ "stats-004": {
+  "src": "efc318b04c06",
+  "ok": true
+ },
+ "stats-005": {
+  "src": "9bdb470aef6d",
+  "ok": true
+ },
+ "stats-006": {
+  "src": "ca7fc36df402",
+  "ok": true
+ },
+ "stats-007": {
+  "src": "7360096cde4e",
+  "ok": true
+ },
+ "stats-008": {
+  "src": "b316916c1ee6",
+  "ok": true
+ },
+ "stats-009": {
+  "src": "3e72b0f719d7",
+  "ok": true
+ },
+ "stats-010": {
+  "src": "b4196ebd31db",
+  "ok": true
+ },
+ "stats-011": {
+  "src": "d160ddb08fea",
+  "ok": true
+ },
+ "stats-012": {
+  "src": "293e51c875c5",
+  "ok": true
+ },
+ "stats-013": {
+  "src": "d2e1c5a7673f",
+  "ok": true
+ },
+ "stats-014": {
+  "src": "2aabfcc337f6",
+  "ok": true
+ },
+ "stats-015": {
+  "src": "9274f0610b0b",
+  "ok": true
+ },
+ "stats-016": {
+  "src": "45db76a99cbc",
+  "ok": true
+ },
+ "stats-017": {
+  "src": "f93063f64690",
+  "ok": true
+ },
+ "stats-018": {
+  "src": "6d45adc073cd",
+  "ok": true
+ },
+ "stats-019": {
+  "src": "b58d16060dae",
+  "ok": true
+ },
+ "stats-020": {
+  "src": "840cfb1172ae",
+  "ok": true
+ },
+ "stats-021": {
+  "src": "9a7cac3e4960",
+  "ok": true
+ },
+ "stats-022": {
+  "src": "293994a98437",
+  "ok": true
+ },
+ "stats-023": {
+  "src": "da57fc347fd9",
+  "ok": true
+ },
+ "stats-024": {
+  "src": "cad3b45deda1",
+  "ok": true
+ },
+ "stats-025": {
+  "src": "8d41f279253f",
+  "ok": true
+ },
+ "stats-026": {
+  "src": "0c4ff1e77d1b",
+  "ok": true
+ },
+ "stats-027": {
+  "src": "94bae52fd795",
+  "ok": true
+ },
+ "stats-028": {
+  "src": "47bcac9d5fb2",
+  "ok": true
+ },
+ "stats-029": {
+  "src": "24f259fbdf51",
+  "ok": true
+ },
+ "stats-030": {
+  "src": "9b08987dfc86",
+  "ok": true
+ },
+ "stats-031": {
+  "src": "74d9d599304d",
+  "ok": true
+ },
+ "stats-032": {
+  "src": "f307ae4cb613",
+  "ok": true
+ },
+ "stats-034": {
+  "src": "6de237301ba1",
+  "ok": true
+ },
+ "stats-035": {
+  "src": "4a881c86d06b",
+  "ok": true
+ },
+ "stats-036": {
+  "src": "17f9aacc236d",
+  "ok": true
+ },
+ "stats-037": {
+  "src": "ff93a63f1c4f",
+  "ok": true
+ },
+ "stats-038": {
+  "src": "411a058872d7",
+  "ok": true
+ },
+ "stats-039": {
+  "src": "3f8a282ce5dd",
+  "ok": true
+ },
+ "stats-040": {
+  "src": "e6c23591598d",
+  "ok": true
+ },
+ "stats-041": {
+  "src": "d7fa2fb911e9",
+  "ok": true
+ },
+ "stats-042": {
+  "src": "52742c9d8362",
+  "ok": true
+ },
+ "stats-043": {
+  "src": "d17ab2eb114e",
+  "ok": true
+ },
+ "stats-044": {
+  "src": "ad228c87fe42",
+  "ok": true
+ },
+ "stats-045": {
+  "src": "65460d083515",
+  "ok": true
+ },
+ "stats-046": {
+  "src": "e603657cbb2c",
+  "ok": true
+ },
+ "stats-047": {
+  "src": "681681aec8ee",
+  "ok": true
+ },
+ "stats-048": {
+  "src": "b00e4bb586d0",
+  "ok": true
+ },
+ "stats-049": {
+  "src": "a74317f36164",
+  "ok": true
+ },
+ "stats-050": {
+  "src": "15a1a1fec160",
+  "ok": true
  }
 }

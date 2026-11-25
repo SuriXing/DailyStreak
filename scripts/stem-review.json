@@ -2075,5 +2075,117 @@
  "calcbc-100": {
   "src": "66e9d06de435",
   "ok": true
+ },
+ "calcbc-101": {
+  "src": "f5065760b940",
+  "ok": true
+ },
+ "calcbc-102": {
+  "src": "68165a365965",
+  "ok": true
+ },
+ "calcbc-103": {
+  "src": "316165252cba",
+  "ok": true
+ },
+ "calcbc-104": {
+  "src": "9067fb8fbc4b",
+  "ok": true
+ },
+ "calcbc-105": {
+  "src": "990f2b6f342e",
+  "ok": true
+ },
+ "calcbc-106": {
+  "src": "5d80d2808f85",
+  "ok": true
+ },
+ "calcbc-107": {
+  "src": "b95bbe690c57",
+  "ok": true
+ },
+ "calcbc-108": {
+  "src": "e60472585034",
+  "ok": true
+ },
+ "calcbc-109": {
+  "src": "344f78914330",
+  "ok": true
+ },
+ "calcbc-110": {
+  "src": "6b41e93d5ed3",
+  "ok": true
+ },
+ "calcbc-111": {
+  "src": "a5a444a8ee93",
+  "ok": true
+ },
+ "calcbc-112": {
+  "src": "7faceacb2133",
+  "ok": true
+ },
+ "calcbc-113": {
+  "src": "9819b23df787",
+  "ok": true
+ },
+ "calcbc-114": {
+  "src": "880a6cbac41e",
+  "ok": true
+ },
+ "calcbc-115": {
+  "src": "c7c95f901d0d",
+  "ok": true
+ },
+ "calcbc-116": {
+  "src": "a8bb92403527",
+  "ok": true
+ },
+ "calcbc-117": {
+  "src": "4dcaa61d151d",
+  "ok": true
+ },
+ "calcbc-118": {
+  "src": "023c7b80ed87",
+  "ok": true
+ },
+ "calcbc-119": {
+  "src": "0e005f0700fd",
+  "ok": true
+ },
+ "calcbc-120": {
+  "src": "e706bdbbbcfa",
+  "ok": true
+ },
+ "calcbc-121": {
+  "src": "f2e69f9d4775",
+  "ok": true
+ },
+ "calcbc-122": {
+  "src": "97d92a194218",
+  "ok": true
+ },
+ "calcbc-123": {
+  "src": "ca5b0d772955",
+  "ok": true
+ },
+ "calcbc-124": {
+  "src": "a24941b06ee6",
+  "ok": true
+ },
+ "calcbc-125": {
+  "src": "c590c5d94253",
+  "ok": true
+ },
+ "calcbc-126": {
+  "src": "dc03beb9afde",
+  "ok": true
+ },
+ "calcbc-127": {
+  "src": "5cf121c7a3f4",
+  "ok": true
+ },
+ "calcbc-128": {
+  "src": "997b62cc3a73",
+  "ok": true
  }
 }

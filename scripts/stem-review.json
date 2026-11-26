@@ -2931,5 +2931,101 @@
  "csp-scenario-024": {
   "src": "76305b4a4864",
   "ok": true
+ },
+ "csp-scenario-026": {
+  "src": "66dd203fadfa",
+  "ok": true
+ },
+ "csp-scenario-027": {
+  "src": "c3ea4d422ecf",
+  "ok": true
+ },
+ "csp-scenario-028": {
+  "src": "a15d1df51f99",
+  "ok": true
+ },
+ "csp-scenario-029": {
+  "src": "3c572c12cd2b",
+  "ok": true
+ },
+ "csp-scenario-030": {
+  "src": "5c3f4123e5c1",
+  "ok": true
+ },
+ "csp-scenario-031": {
+  "src": "18878cd1e42a",
+  "ok": true
+ },
+ "csp-scenario-032": {
+  "src": "4e6f7ceaf717",
+  "ok": true
+ },
+ "csp-scenario-033": {
+  "src": "f93ab1f8e1f7",
+  "ok": true
+ },
+ "csp-scenario-034": {
+  "src": "a96ba301d453",
+  "ok": true
+ },
+ "csp-scenario-035": {
+  "src": "bf3ec1f65113",
+  "ok": true
+ },
+ "csp-scenario-036": {
+  "src": "bc105fb7b82e",
+  "ok": true
+ },
+ "csp-scenario-038": {
+  "src": "3ca48cc5833b",
+  "ok": true
+ },
+ "csp-scenario-039": {
+  "src": "8c49b36b40d1",
+  "ok": true
+ },
+ "csp-scenario-040": {
+  "src": "c177e8fc8004",
+  "ok": true
+ },
+ "csp-scenario-041": {
+  "src": "d010758ec614",
+  "ok": true
+ },
+ "csp-scenario-042": {
+  "src": "ac8ee0b34ffe",
+  "ok": true
+ },
+ "csp-scenario-043": {
+  "src": "016f14d1eac3",
+  "ok": true
+ },
+ "csp-scenario-044": {
+  "src": "ca2a8ef483be",
+  "ok": true
+ },
+ "csp-scenario-045": {
+  "src": "b0a4a185fa3f",
+  "ok": true
+ },
+ "csp-scenario-046": {
+  "src": "56af8e8823e7",
+  "ok": true
+ },
+ "csp-scenario-047": {
+  "src": "b2f5d8672a7d",
+  "ok": true
+ },
+ "csp-scenario-048": {
+  "src": "2bec2741814a",
+  "ok": true
+ },
+ "csp-scenario-049": {
+  "src": "f27395894eda",
+  "ok": true
+ },
+ "csp-scenario-050": {
+  "src": "f7c89282f400",
+  "ok": true
  }
 }

@@ -3027,5 +3027,213 @@
  "csp-scenario-050": {
   "src": "f7c89282f400",
   "ok": true
+ },
+ "precalc-scenario-002": {
+  "src": "8dbbe0cd2df4",
+  "ok": true
+ },
+ "precalc-scenario-003": {
+  "src": "2608f65a955a",
+  "ok": true
+ },
+ "precalc-scenario-004": {
+  "src": "4ae12c4490f3",
+  "ok": true
+ },
+ "precalc-scenario-005": {
+  "src": "f8fc1d441c5b",
+  "ok": true
+ },
+ "precalc-scenario-006": {
+  "src": "6c54ce8e22b9",
+  "ok": true
+ },
+ "precalc-scenario-007": {
+  "src": "ca4c20ee5fcd",
+  "ok": true
+ },
+ "precalc-scenario-008": {
+  "src": "0b167dbe4e58",
+  "ok": true
+ },
+ "precalc-scenario-009": {
+  "src": "8fe5ac9122ef",
+  "ok": true
+ },
+ "precalc-scenario-010": {
+  "src": "650cac3185f0",
+  "ok": true
+ },
+ "precalc-scenario-011": {
+  "src": "d3fa06df5ecc",
+  "ok": true
+ },
+ "precalc-scenario-012": {
+  "src": "f1db57921f26",
+  "ok": true
+ },
+ "precalc-scenario-013": {
+  "src": "fbceefa02e4a",
+  "ok": true
+ },
+ "precalc-scenario-014": {
+  "src": "049905013082",
+  "ok": true
+ },
+ "precalc-scenario-016": {
+  "src": "d1f40047e0c6",
+  "ok": true
+ },
+ "precalc-scenario-017": {
+  "src": "a02d51979c63",
+  "ok": true
+ },
+ "precalc-scenario-018": {
+  "src": "96fdf9bdd3b1",
+  "ok": true
+ },
+ "precalc-scenario-019": {
+  "src": "01a8d5662e28",
+  "ok": true
+ },
+ "precalc-scenario-020": {
+  "src": "7648c292c6cb",
+  "ok": true
+ },
+ "precalc-scenario-021": {
+  "src": "bb740dcde0ca",
+  "ok": true
+ },
+ "precalc-scenario-022": {
+  "src": "6329c0b40ecd",
+  "ok": true
+ },
+ "precalc-scenario-023": {
+  "src": "3f78e002d4ab",
+  "ok": true
+ },
+ "precalc-scenario-024": {
+  "src": "04cb68829bc8",
+  "ok": true
+ },
+ "precalc-scenario-025": {
+  "src": "d9d470129711",
+  "ok": true
+ },
+ "precalc-scenario-026": {
+  "src": "fab4b4c28454",
+  "ok": true
+ },
+ "precalc-scenario-027": {
+  "src": "3ee7c1d71d9d",
+  "ok": true
+ },
+ "precalc-scenario-028": {
+  "src": "d8bc2b57b88f",
+  "ok": true
+ },
+ "precalc-scenario-030": {
+  "src": "650c31793502",
+  "ok": true
+ },
+ "precalc-scenario-031": {
+  "src": "e00dbbe8a891",
+  "ok": true
+ },
+ "precalc-scenario-032": {
+  "src": "ad8e3ce0f4f0",
+  "ok": true
+ },
+ "precalc-scenario-033": {
+  "src": "4a9e20e7a6c1",
+  "ok": true
+ },
+ "precalc-scenario-034": {
+  "src": "d49a76abd614",
+  "ok": true
+ },
+ "precalc-scenario-035": {
+  "src": "929fe66adf35",
+  "ok": true
+ },
+ "precalc-scenario-036": {
+  "src": "52e6f6780673",
+  "ok": true
+ },
+ "precalc-scenario-037": {
+  "src": "d91fba324db1",
+  "ok": true
+ },
+ "precalc-scenario-038": {
+  "src": "71b974d8e5f6",
+  "ok": true
+ },
+ "precalc-scenario-039": {
+  "src": "bc0fb8f8c7ac",
+  "ok": true
+ },
+ "precalc-scenario-040": {
+  "src": "9eb64c5a5752",
+  "ok": true
+ },
+ "precalc-scenario-041": {
+  "src": "8f3f454f656e",
+  "ok": true
+ },
+ "precalc-scenario-042": {
+  "src": "54171cdb628c",
+  "ok": true
+ },
+ "precalc-scenario-044": {
+  "src": "21b453abdaf4",
+  "ok": true
+ },
+ "precalc-scenario-045": {
+  "src": "f9b0daa9cbc3",
+  "ok": true
+ },
+ "precalc-scenario-046": {
+  "src": "99a50b2067e7",
+  "ok": true
+ },
+ "precalc-scenario-047": {
+  "src": "9515169c6192",
+  "ok": true
+ },
+ "precalc-scenario-048": {
+  "src": "0b1a764b25eb",
+  "ok": true
+ },
+ "precalc-scenario-049": {
+  "src": "f201f0ce2ca1",
+  "ok": true
+ },
+ "precalc-scenario-050": {
+  "src": "ba1cd6255551",
+  "ok": true
+ },
+ "precalc-scenario-051": {
+  "src": "cef2306aa53d",
+  "ok": true
+ },
+ "precalc-scenario-052": {
+  "src": "6bb61286306a",
+  "ok": true
+ },
+ "precalc-scenario-053": {
+  "src": "f1f9bc911fce",
+  "ok": true
+ },
+ "precalc-scenario-054": {
+  "src": "7ae9116d1eea",
+  "ok": true
+ },
+ "precalc-scenario-055": {
+  "src": "6786be60ca3b",
+  "ok": true
+ },
+ "precalc-scenario-056": {
+  "src": "1e9164b003ec",
+  "ok": true
  }
 }

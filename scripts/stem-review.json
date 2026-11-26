@@ -3427,5 +3427,189 @@
  "calcbc-scenario-052": {
   "src": "a362bb3f4b3e",
   "ok": true
+ },
+ "stats-scenario-002": {
+  "src": "362259e5a561",
+  "ok": true
+ },
+ "stats-scenario-003": {
+  "src": "0c400bf88287",
+  "ok": true
+ },
+ "stats-scenario-004": {
+  "src": "ad26a0b02029",
+  "ok": true
+ },
+ "stats-scenario-005": {
+  "src": "6d66bbce0d8b",
+  "ok": true
+ },
+ "stats-scenario-006": {
+  "src": "374903c28550",
+  "ok": true
+ },
+ "stats-scenario-007": {
+  "src": "9d54a67ec2f0",
+  "ok": true
+ },
+ "stats-scenario-008": {
+  "src": "ac2ba20ae238",
+  "ok": true
+ },
+ "stats-scenario-009": {
+  "src": "2fe379e80004",
+  "ok": true
+ },
+ "stats-scenario-010": {
+  "src": "baff9ccd9775",
+  "ok": true
+ },
+ "stats-scenario-011": {
+  "src": "14e5a440602e",
+  "ok": true
+ },
+ "stats-scenario-012": {
+  "src": "820857b811bb",
+  "ok": true
+ },
+ "stats-scenario-014": {
+  "src": "5b4f74ab5acc",
+  "ok": true
+ },
+ "stats-scenario-015": {
+  "src": "0360017c80fa",
+  "ok": true
+ },
+ "stats-scenario-016": {
+  "src": "b88169ca2618",
+  "ok": true
+ },
+ "stats-scenario-017": {
+  "src": "43a426760794",
+  "ok": true
+ },
+ "stats-scenario-018": {
+  "src": "1492fde9788f",
+  "ok": true
+ },
+ "stats-scenario-019": {
+  "src": "b6739266d747",
+  "ok": true
+ },
+ "stats-scenario-020": {
+  "src": "9691b591eeaa",
+  "ok": true
+ },
+ "stats-scenario-021": {
+  "src": "9dd2a94df1b7",
+  "ok": true
+ },
+ "stats-scenario-022": {
+  "src": "47674a162551",
+  "ok": true
+ },
+ "stats-scenario-023": {
+  "src": "f49bb5f41c7d",
+  "ok": true
+ },
+ "stats-scenario-024": {
+  "src": "2331846ee49a",
+  "ok": true
+ },
+ "stats-scenario-026": {
+  "src": "b23f2579bb9f",
+  "ok": true
+ },
+ "stats-scenario-027": {
+  "src": "37e4d0bda0cd",
+  "ok": true
+ },
+ "stats-scenario-028": {
+  "src": "9616f5b0f3b7",
+  "ok": true
+ },
+ "stats-scenario-029": {
+  "src": "1489fefb7cb3",
+  "ok": true
+ },
+ "stats-scenario-030": {
+  "src": "aa53f1eba6d2",
+  "ok": true
+ },
+ "stats-scenario-031": {
+  "src": "ce69043a7afc",
+  "ok": true
+ },
+ "stats-scenario-032": {
+  "src": "b51f82ab147d",
+  "ok": true
+ },
+ "stats-scenario-033": {
+  "src": "bdca440849a0",
+  "ok": true
+ },
+ "stats-scenario-034": {
+  "src": "8d6f9b775879",
+  "ok": true
+ },
+ "stats-scenario-035": {
+  "src": "062eda8e8019",
+  "ok": true
+ },
+ "stats-scenario-036": {
+  "src": "6c4f7e32d96e",
+  "ok": true
+ },
+ "stats-scenario-038": {
+  "src": "1238bc9896e8",
+  "ok": true
+ },
+ "stats-scenario-039": {
+  "src": "3c52c8bdf9e0",
+  "ok": true
+ },
+ "stats-scenario-040": {
+  "src": "5a9005f744d2",
+  "ok": true
+ },
+ "stats-scenario-041": {
+  "src": "44a30f3fcaf5",
+  "ok": true
+ },
+ "stats-scenario-042": {
+  "src": "6a05ec66e482",
+  "ok": true
+ },
+ "stats-scenario-043": {
+  "src": "8ac96c344475",
+  "ok": true
+ },
+ "stats-scenario-044": {
+  "src": "97c04767b222",
+  "ok": true
+ },
+ "stats-scenario-045": {
+  "src": "c00d811a8b8c",
+  "ok": true
+ },
+ "stats-scenario-046": {
+  "src": "1d0705c5ca2f",
+  "ok": true
+ },
+ "stats-scenario-047": {
+  "src": "7ab0ce23eb49",
+  "ok": true
+ },
+ "stats-scenario-048": {
+  "src": "2d125c5fc997",
+  "ok": true
+ },
+ "stats-scenario-049": {
+  "src": "43c6ec0a2c4e",
+  "ok": true
+ },
+ "stats-scenario-050": {
+  "src": "2c379d7b3380",
+  "ok": true
  }
 }

@@ -2683,5 +2683,77 @@
  "stats-128": {
   "src": "daef0471fc37",
   "ok": true
+ },
+ "csa-scenario-013": {
+  "src": "6f9765bb577f",
+  "ok": true
+ },
+ "csa-scenario-015": {
+  "src": "3ce55087e3e5",
+  "ok": true
+ },
+ "csa-scenario-016": {
+  "src": "928b8a0c1d29",
+  "ok": true
+ },
+ "csa-scenario-017": {
+  "src": "68a0bc5ff6d7",
+  "ok": true
+ },
+ "csa-scenario-018": {
+  "src": "b34ff095a373",
+  "ok": true
+ },
+ "csa-scenario-019": {
+  "src": "a5e554334a45",
+  "ok": true
+ },
+ "csa-scenario-020": {
+  "src": "d659534e5c35",
+  "ok": true
+ },
+ "csa-scenario-021": {
+  "src": "7d6c66317a3c",
+  "ok": true
+ },
+ "csa-scenario-022": {
+  "src": "e0eba79cdd70",
+  "ok": true
+ },
+ "csa-scenario-023": {
+  "src": "0e7d621c9b59",
+  "ok": true
+ },
+ "csa-scenario-024": {
+  "src": "fa4640edda8f",
+  "ok": true
+ },
+ "csa-scenario-025": {
+  "src": "bcfc363278a3",
+  "ok": true
+ },
+ "csa-scenario-026": {
+  "src": "8bc85dd775e1",
+  "ok": true
+ },
+ "csa-scenario-028": {
+  "src": "2fb34ab879a5",
+  "ok": true
+ },
+ "csa-scenario-029": {
+  "src": "c1c332cb4d8c",
+  "ok": true
+ },
+ "csa-scenario-030": {
+  "src": "4d152c5796c1",
+  "ok": true
+ },
+ "csa-scenario-031": {
+  "src": "fbb1bad27bef",
+  "ok": true
+ },
+ "csa-scenario-032": {
+  "src": "818fee9556d6",
+  "ok": true
  }
 }

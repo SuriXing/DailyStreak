@@ -5867,5 +5867,17 @@
  "amc10-0564": {
   "src": "8cdf17bd9232",
   "ok": true
+ },
+ "precalc-scenario-057": {
+  "src": "ab89da211cc3",
+  "ok": true
+ },
+ "calcbc-scenario-053": {
+  "src": "1fcb89fc4a94",
+  "ok": true
+ },
+ "calcbc-scenario-054": {
+  "src": "0dc4ce6a2bd9",
+  "ok": true
  }
 }
